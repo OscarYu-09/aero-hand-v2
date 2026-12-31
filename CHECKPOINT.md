@@ -1,100 +1,86 @@
 # AERO-HAND V2 — CHECKPOINT
 
-> 最后更新：2026-12-31 (UTC)，Loop 2 建模中。
-> 收到 `Continue` 时：先读本文件，按 "进度" 表从第一个未完成项继续，不要重复已完成的工作。
+> 最后更新：2026-12-31 (UTC)。**Loop 1–8 已全部执行完毕。** 成果是 CAD 级验证，**没有实物打印/装配，没有做 FEA**。
+> 收到 `Continue` 时：先读本文件；如要改进，从 "已知限制" 表挑项目做，不要重做已完成部分。
 
 ## 链接
-- Onshape Document `AERO-HAND_V2_DS3215`: https://cad.onshape.com/documents/daab2a740d943c2373b2fb10 (workspace `d053d4089bfd0234314f3555`… 见 API)
-- GitHub branch: `claude/festive-turing-3mqo72`
-- 上游源文件（只读，不覆盖）: `hardware/CAD/Aero_Hand_Open_Right.stp`
-- 上游 public Onshape（只读，用来取 mate 轴/分组）: `afc7e0ca7eb6d412ec8771f8`
+- Onshape Document `AERO-HAND_V2_DS3215`: https://cad.onshape.com/documents/daab2a740d943c2373b2fb10
+- 最终版本 `V2_Loop8_FINAL`: https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/090310fecd88af7b1b31b62d
+- GitHub: https://github.com/OscarYu-09/aero-hand-v2/tree/claude/festive-turing-3mqo72/hardware/V2
+- 上游源文件（只读，未改动）: `hardware/CAD/Aero_Hand_Open_Right.stp`
 
 ## 进度
-| 阶段 | 状态 |
+| 阶段 | 状态 | Onshape version |
+|---|---|---|
+| Preflight (GitHub + Onshape API) | ✅ | — |
+| Loop 1 — Baseline Import & DS3215 CAD | ✅ | [V2_Loop1](https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/684ebb0d20874b0af7a3ef53) |
+| Loop 2 — 7-Servo Layout & Scaling | ✅（该 version 是**修正前**的模型，abduction linkage 有错，不要用来打印） | [V2_Loop2](https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/d9e695828c2649ec069ce0b6) |
+| Loop 3 — Overlap Audit & Pose | ✅（该 version 早于最后一轮走线修正） | [V2_Loop3](https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/313744d292638e5ba69f0757) |
+| Loop 4 — Release Package | ✅ | [V2_Loop4_FINAL](https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/6f2cd650e5df952964a508d4) |
+| Loop 5 — Clearance & FDM Compensation | ✅ | [V2_Loop5](https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/a4684cf94f360710775ed0e8) |
+| Loop 6 — Weight Reduction & Tool Access | ⚠️ rear shell 已减重；front shell 未掏空 | [V2_Loop6](https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/24ecb64fd12a0f6022e894d4) |
+| Loop 7 — Bambu Lab Print Plates | ✅（估算来自 PrusaSlicer） | [V2_Loop7](https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/f5a092097f443981bce1f55e) |
+| Loop 8 — Renders, Animation, Manual | ✅ | [V2_Loop8_FINAL](https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/090310fecd88af7b1b31b62d) |
+
+Onshape 里请看元素 `AERO_HAND_V2`（release 版导入的 assembly，297 instances，Loop4–8 几何相同）。
+它是**静态装配体，没有 mates**；pose、overlap、clearance 检查都是用 OpenCascade 脚本做的，不是 Onshape 的 interference 工具。
+文档里早期的 tab（loop2 Part Studio、旧 tendon assembly、两个未转换的 blob）仍然保留。
+
+## 交付物（`hardware/V2/`）
+| 文件 | 内容 |
 |---|---|
-| Preflight (GitHub + Onshape API) | ✅ Onshape auth HTTP 200、建文档 OK。GitHub push 起初 403，现已恢复正常 |
-| Loop 1 — Baseline Import & DS3215 CAD (`V2_Loop1`) | ✅ Onshape version `V2_Loop1` |
-| Loop 2 — 7-Servo Layout & Scaling (`V2_Loop2`) | ⏳ 进行中：layout 已求解；`build.py` 已写好、首次完整运行中；`V2_Loop2` version 尚未创建 |
-| Loop 3 — Geometry Audit & Pose (`V2_Loop3`) | ⬜ |
-| Loop 4 — Release Package (`V2_Loop4_FINAL`) | ⬜ |
-| Loop 5 — Clearance & FDM Tolerance Compensation (`V2_Loop5`) | ⬜ |
-| Loop 6 — Shell Weight Reduction & Tool Access Audit (`V2_Loop6`) | ⬜ |
-| Loop 7 — Bambu Lab Print Plates (`V2_Loop7`) | ⬜ |
-| Loop 8 — Renders & Assembly Manual (`V2_Loop8_FINAL`) | ⬜ |
+| `step/AERO_HAND_V2.step` | 完整右手装配体 |
+| `stl/` | 46 个打印件 |
+| `print/`, `PRINT_PLATE_GUIDE.md` | P1S 与 A1 mini 排版（STL + STEP），耗材/时间估算 |
+| `BOM_V2.csv` | 舵机、bearing、dowel、insert、螺丝 |
+| `ASSEMBLY_MANUAL_V2.md` | 装配、穿线顺序、cord 长度、预紧 |
+| `TOOL_ACCESS.md` | 每颗螺丝的工具通道 |
+| `renders/` | exploded、X-ray、tendon routing、open/fist、`V2_kinematics.gif` |
+| `stl_coupon/` | 试配件（先打印它） |
+| `cad_source/` | 参数化脚本，运行顺序见其中 `README.md` |
 
-## 扩展范围：Loop 5–8（2026-12-31 追加，全部完成后才输出 `[AERO-HAND V2 FINISHED]`）
-**Loop 5 (`V2_Loop5`)**
-- 解决 `abd` servo 与 pinky spool 的 0.3 mm 间隙；所有 moving part 和 tendon 在全行程内至少 1.5 mm clearance。
-- FDM 公差参数化进 CAD：`683ZZ` bearing 座 +0.20 mm radial；1.5 / 3.0 mm dowel 孔 +0.15 mm；所有 M3/M4 螺丝配 heat-set insert 或 captive nut pocket。
-- 解释口径：joint 配合面、bearing、pulley、tendon guide channel 属于功能接触，不计入 1.5 mm。
-- 备注：+0.20 mm radial（7.4 mm 孔）很可能是松配合，做成参数并附试配 coupon。
-
-**Loop 6 (`V2_Loop6`)**
-- palm shell 2.4 mm 壁厚 + 1.6 mm 加强筋，servo mounting 保持刚性。
-- 每颗 M3/M4 螺丝验证 >40 mm 直线工具通道，不需拆相邻 finger。
-
-**Loop 7 (`V2_Loop7`)**
-- 打印件定向（少支撑、沿 tendon 受力方向的层强度）。
-- Bambu Lab P1S (256³) 和 A1 mini (180³) 排版 `.STEP` / `.STL`；`PRINT_PLATE_GUIDE.md` 写耗材重量和打印时间估算（注明估算方法）。
-
-**Loop 8 (`V2_Loop8_FINAL`)**
-- 高分辨率渲染：Exploded、Servo X-Ray、Tendon Routing top/side、Open vs Fist。
-- `ASSEMBLY_MANUAL_V2.md`：tendon 穿线顺序、spool 预紧、螺丝长度、683ZZ 位置。
-- Onshape version `V2_Loop8_FINAL`。
-
-注：本计划没有 FEA 步骤，成果不应称为 FEA 验证过。
-
-## DS3215 尺寸包络 (`hardware/V2/cad_source/ds3215.py`, `hardware/V2/step/DS3215_servo.step`)
-| 项目 | 值 (mm) |
+## 验证结果
+| 检查 | 结果 |
 |---|---|
-| Case (L × W × H) | 40.0 × 20.0 × 40.5 |
-| 安装耳总长 × 厚 | 54.5 × 2.8 |
-| 耳下表面距底面 | 27.5 |
-| 安装孔 | 4 × Ø4.5，孔距 49.5 × 10 |
-| 输出轴距一端 | 10.0 |
-| Boss / 25T spline | Ø14×1.5 / Ø5.95×4.5 |
-| 模型实测 bbox | 20.0 × 54.5 × 46.5（含 spline） |
+| Solid overlap（rest / open / half / fist / abd 45°） | 297 parts，全部 0 |
+| 动画中间帧（9 个） | 全部 0 |
+| Clearance ≥ 1.5 mm（spool 扫掠、abd linkage、palm cord、servo 之间） | 通过；唯一例外 thumb pull cord ↔ `DS3215_flex` = 1.49 mm。cord 导向孔（finger base、`thumb_cmc_base`）是功能接触，不计 |
+| Palm cord 中心线穿过打印件 | 无 |
+| 螺丝工具通道（40 mm 直线） | 69 / 69；不需要拆任何 finger |
+| 打印件 OCC validity | 全部通过 |
+| 打印盘尺寸 / P1S 左前禁区 | 全部通过 |
 
-这是标准尺寸舵机的 nominal 值；下单后请用卡尺核对实物再打印。
-**必须买 270° 版本**（180° 版本行程不够驱动 finger）。
+clearance 检查**没有**覆盖 finger / thumb 指节在全行程中的 1.5 mm 间隙（指节只做了上述离散 pose 的 overlap 检查）。
 
-## 上游几何分析结论
-- 上游 release STEP 是单个扁平体（307 solids，无零件名）；分组/关节轴来自上游 `Motion_Study_Assem` 的 mate，分类表在 `cad_source/upstream_map.json`。
-- 16 关节 / 18 rigid groups；thumb abduction 为 parallelogram linkage（曲柄 12.2 mm，轴倾斜 20°）；A2 轴上有 2 个 idler bearing 使 thumb tendon 与 abduction 解耦。
-- 原 motor pulley R = 9 mm；finger tendon 行程 45.3 mm、thumb pull 38.8 mm、thumb CMC flex 16.4 mm。
+## 整机尺寸
+- Wrist 到 middle fingertip 约 **297 mm**（约为成人手的 1.5 倍）。
+- Palm shell 约 142 × 80 × 153 mm (X × Y × Z)。
+- 打印：P1S 约 848 g / 65.5 h；A1 mini 约 850 g / 66 h（PrusaSlicer 通用 profile，含支撑）。
 
-## 设计决策（工程理由）
-1. **SCALE = 1.5**：上游 1 mm / 2 mm pin → 1.5 / 3 mm 标准 dowel；M2→M3、M3→M4；MR52ZZ 位置 → 683ZZ (3×7×3)。更小的比例时 3 个 thumb servo 在高度方向放不下。
-2. **布局（simulated annealing 自动搜索，`optimize.py`）**：4 个 finger servo 输出轴朝掌心、上下错落，tendon 近似直线落到 spool（偏角 < 15°，不需要转 90° 的 palm pulley）；3 个 thumb servo 竖直放在下层，abduction 保留原 parallelogram linkage。坐标见 `cad_source/layout.json`。
-3. **Spool 有效半径**：finger 15.0、CMC flex 12.0、thumb pull 12.5 mm。
-
-## Loop 2 当前状态
-当前 layout（每个 pose = case 顶面与输出轴交点，单位 mm，`cad_source/layout.json`）：
-
-| Servo | [x, y, z] |
+## 已知限制（打印前必读）
+| # | 限制 |
 |---|---|
-| index | [27.0, -12.0, -72.0] |
-| middle | [-1.0, -12.0, -90.0] |
-| ring | [-26.0, -12.0, -68.0] |
-| pinky | [-51.0, -12.0, -90.0] |
-| flex | [31.5, 6.0, -111.0] |
-| pull | [-24.5, 13.0, -116.0] |
-| abd | [-20.0, -14.0, -141.0] |
+| 1 | 没有实物验证、没有 FEA；强度、摩擦、舵机扭矩余量都未验证 |
+| 2 | 必须用 **270°** DS3215；尺寸是 nominal 值，先用卡尺量实物 |
+| 3 | Thumb abduction 可用范围 URDF **10°–100°**（上游是 0°–100°）；再往外 metacarpal 会碰 flex servo |
+| 4 | Fist 不是满 90°：index / pinky 88°，middle / ring MCP 85°、PIP 88°、DIP 75° |
+| 5 | Abduction linkage 的 transmission angle 在张开端偏小（URDF 0° 时 23.6°），该端扭矩效率低 |
+| 6 | 只有 rear shell 掏空加筋（366767 → 约 148500 mm³）；front shell 保持实心轮廓 |
+| 7 | 4 个 finger palm idler 只在 dorsal–palmar 平面导向，横向偏角（最大约 16°）靠 bearing 槽壁承担，有摩擦/磨损 |
+| 8 | Idler 插销槽在掌面可见（palm pad 上沿外），销靠 CA 胶固定 |
+| 9 | 掌面靠 thumb 处有开口，abduction linkage 外露 |
+| 10 | Thumb 两个 spool 装好后难以再调：`spool_flex` 要拆 finger plate，`spool_pull` 要开 dorsal shell |
+| 11 | 指节内的 cord 孔按上游做法需要手钻 1.5 mm |
+| 12 | `683ZZ` 在本结构里是自由滑轮，没有 press-fit 座，所以 +0.20 mm 参数当前没有作用对象 |
+| 13 | M3 countersunk 建模长度 15 mm，实际买 M3×14 或 ×16 先试装；1 颗 M3 self-tap 没有 insert |
 
-已完成：
-- `cad_source/servos.py`（7 个 servo 的位姿）、`envelope.py`（palm 内腔 loft）。
-- `cad_source/build.py`：放大 finger/thumb modules、标准 joint hardware、servo + spool、abduction lever + link、palm tendon 路径与 idler、finger servo plate、thumb servo sled、front/rear palm shell、screw bosses。
-
-下一步：
-1. 跑通 `build.py`，渲染检查。
-2. 导出 `AERO_HAND_V2.step`，上传 Onshape，创建 version `V2_Loop2`。
-3. Loop 3 overlap audit。
-
-待验证 / 已知风险（目前都**没有**通过检查）：
-- `abd` servo 上移到 z = -141 后，和 pinky spool 的间隙估算只有约 0.3 mm，需要实测并调整。
-- 整机 0.000 mm overlap、open/fist pose、spool 旋转和 tendon 间隙还没有做审计。
-
-运行方式：`V2_CACHE=<缓存目录> python hardware/V2/cad_source/build.py`（需要 CadQuery、trimesh、scipy）。
+## 关键设计决策
+1. **SCALE = 1.5**：上游 1 / 2 mm pin → 1.5 / 3 mm dowel；M2→M3、M3→M4；MR52ZZ → 683ZZ。更小时 3 个 thumb servo 高度放不下。
+2. **布局**：4 个 finger servo 输出轴朝掌心、上下错落装在 `chassis_finger_plate`；3 个 thumb servo 在下层 `chassis_thumb_sled`。坐标见 `cad_source/layout.json`。
+3. **Abduction**：保留上游 parallelogram linkage，曲柄 18.0 mm、连杆 55.25 mm（由上游 STEP 的销轴反算）。
+4. **Spool**：finger 有效半径 15.0 mm（flange 15.85）、CMC flex 12.0、thumb pull 12.5。
+5. **FDM 补偿**：dowel 孔 +0.15 mm radial；M3 / M4 heat-set insert 孔。参数在 `cad_source/params.py`。
 
 ## License
-上游 CAD 为 CC BY-NC-SA 4.0 (© Chestnut Robotics, formerly TetherIA)。V2 衍生件同样按 CC BY-NC-SA 4.0、非商业用途发布。见 `hardware/V2/ATTRIBUTION.md`。
+上游 CAD 为 CC BY-NC-SA 4.0 (© Chestnut Robotics, formerly TetherIA)。V2 衍生件同样按 CC BY-NC-SA 4.0、**非商业**用途发布，见 `hardware/V2/ATTRIBUTION.md`。
+本仓库是 public fork。

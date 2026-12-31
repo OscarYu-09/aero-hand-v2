@@ -7,7 +7,7 @@ licence CC BY-NC-SA 4.0. This derivative is shared under the same licence, non-c
 > model. Treat the first build as a prototype: print the fit coupon first and dry-fit every step.
 
 Related files: [`BOM_V2.csv`](BOM_V2.csv), [`PRINT_PLATE_GUIDE.md`](PRINT_PLATE_GUIDE.md),
-[`TOOL_ACCESS.md`](TOOL_ACCESS.md), [`renders/`](renders/), [`step/AERO_HAND_V2.step`](step/AERO_HAND_V2.step).
+[`TOOL_ACCESS.md`](TOOL_ACCESS.md), [`renders/`](renders/) ([animation](renders/V2_kinematics.gif)), [`step/AERO_HAND_V2.step`](step/AERO_HAND_V2.step).
 
 ---
 
@@ -143,7 +143,8 @@ and wrap toward the tangent shown in `renders/tendon_front.png`. Do not tighten 
    of CA (essential on the pinky: the cord pulls that pin toward the open side).
 2. Connect `thumb_abd_link` between lever and `thumb_cmc_base` (3 × 10 at the lever, 3 × 14 at the thumb).
 3. Lay both chassis into `palm_rear_shell` (dorsal). Insert the 3 × 45 CMC pin from the lower end.
-4. From the back of the hand: 4 × M4 × 12 into the finger plate, 3 × M4 (length per BOM) into the sled.
+4. From the back of the hand: 4 × M4 × 12 into the finger plate; into the sled 2 × M4 × 8 and
+   1 × M4 × 10 (`screw_M4x10_sled_3` in the STEP).
 5. Seat the four finger bases; 12 × M3 countersunk. Modelled length is 15 mm: M3 × 14 or × 16,
    test-fit one first.
 6. Hook the four MCP springs, fix with M3 pan-head screws. Do not clamp the spring loop flat.
@@ -160,7 +161,8 @@ and wrap toward the tangent shown in `renders/tendon_front.png`. Do not tighten 
 1. Fit `palm_front_shell`, guiding each finger cord over its idler (palm side of the cord).
 2. 6 × M4 × 20 from the back.
 3. Pull each finger cord to check it runs on its bearing, then tie the stopper knot at the mark.
-4. Press or glue the palm pad and finger pads (the palm pad covers the idler slots).
+4. Press or glue the palm pad and finger pads. The four idler slots stay visible on the palm face
+   just above the palm pad; the CA glue from §8.1 is what holds those pins.
 
 ## 10. Pre-tensioning and zeroing
 
@@ -188,5 +190,9 @@ For each of IDs 1–6, with the hand unpowered and the joint fully open:
 
 ## Service
 
-`TOOL_ACCESS.md` lists, for every screw, what has to come off first. Servos are reached by removing the
-palmar shell; the fingers can stay on unless the table says otherwise.
+`TOOL_ACCESS.md` lists, for every screw, what has to come off first. No screw needs a finger taken off.
+
+* **Finger spools (IDs 3–6):** remove the palm pad and the palmar shell; re-tensioning is quick.
+* **Thumb spools (IDs 1, 2):** their screws are covered once both chassis are in the shell. Re-seating
+  `spool_flex` means lifting out the finger plate; `spool_pull` means opening the dorsal shell. Get the
+  thumb cords tensioned on the bench and take up later slack in the servo zero.

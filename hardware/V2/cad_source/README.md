@@ -15,6 +15,7 @@ Run from this folder. `V2_CACHE` is a scratch directory for intermediate BREP fi
 | 9 | `python export.py` | assembly STEP, STLs, `BOM_V2.csv` |
 | 10 | `python print_plates.py` | P1S and A1 mini plates, `PRINT_PLATE_GUIDE.md` (needs `prusa-slicer`) |
 | 11 | `python render_views.py ../renders` | inspection renders |
+| 12 | `python animate.py ../renders/V2_kinematics.gif` | open ↔ fist animation |
 
 `coupon.py` writes the fit-test coupon. Full run is roughly an hour, mostly steps 1, 3 and 5.
 

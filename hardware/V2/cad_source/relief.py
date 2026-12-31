@@ -107,8 +107,10 @@ def pad_idlers(meta, by, parts):
             continue
         before = volume(p["shape"])
         for n, c, ax in meta["idlers"]:
-            c, ax = np.array(c), np.array(ax)
-            tool = cyl_between(c - ax * 5.5, c + ax * 5.5, 4.2)
+            if n == "pull":
+                continue
+            x, y, z = c                                  # a box: OCC could not subtract a cylinder from the pad here
+            tool = box(x - 2.2, x + 2.2, y - 4.3, y + 4.3, z - 4.3, z + 4.3)
             if volume(p["shape"].copy().intersect(tool.copy())) > 0.02:
                 p["shape"] = cut_all(p["shape"], [tool], "pad idler " + n)
         print(f"{p['name']}: idler pockets -{before - volume(p['shape']):.1f} mm3")
