@@ -1,0 +1,586 @@
+{
+ "plates": {
+  "P1S": {
+   "plates": [
+    {
+     "file": "P1S_PLA-PETG_plate1",
+     "material": "PLA-PETG",
+     "parts": [
+      "palm_rear_shell",
+      "chassis_finger_plate",
+      "chassis_thumb_sled",
+      "thumb_metacarpal",
+      "pinky_proximal",
+      "index_proximal",
+      "ring_proximal",
+      "thumb_abd_link",
+      "pinky_finger_base",
+      "ring_finger_base",
+      "index_finger_base",
+      "middle_finger_base",
+      "thumb_abd_lever",
+      "pinky_mcp_knuckle"
+     ],
+     "grams": 457.91,
+     "time": "1d 10h 55m 23s"
+    },
+    {
+     "file": "P1S_PLA-PETG_plate2",
+     "material": "PLA-PETG",
+     "parts": [
+      "palm_front_shell",
+      "middle_proximal",
+      "thumb_proximal",
+      "thumb_distal",
+      "thumb_cmc_base",
+      "middle_medial",
+      "ring_medial",
+      "index_medial",
+      "pinky_medial",
+      "pinky_distal",
+      "ring_distal",
+      "index_distal",
+      "middle_distal",
+      "spool_index",
+      "spool_middle",
+      "spool_ring",
+      "spool_pinky",
+      "spool_pull",
+      "spool_flex",
+      "index_mcp_knuckle",
+      "ring_mcp_knuckle",
+      "middle_mcp_knuckle"
+     ],
+     "grams": 313.28,
+     "time": "23h 46m 1s"
+    },
+    {
+     "file": "P1S_TPU95A_plate1",
+     "material": "TPU95A",
+     "parts": [
+      "palm_pad",
+      "thumb_distal_pad",
+      "pinky_proximal_pad",
+      "ring_proximal_pad",
+      "index_proximal_pad",
+      "middle_proximal_pad",
+      "pinky_distal_pad",
+      "index_distal_pad",
+      "ring_distal_pad",
+      "middle_distal_pad"
+     ],
+     "grams": 76.75,
+     "time": "6h 50m 54s"
+    }
+   ],
+   "unplaced": []
+  },
+  "A1mini": {
+   "plates": [
+    {
+     "file": "A1mini_PLA-PETG_plate1",
+     "material": "PLA-PETG",
+     "parts": [
+      "palm_rear_shell",
+      "middle_medial",
+      "ring_medial",
+      "index_medial",
+      "thumb_abd_link",
+      "thumb_abd_lever"
+     ],
+     "grams": 305.73,
+     "time": "23h 16m 9s"
+    },
+    {
+     "file": "A1mini_PLA-PETG_plate2",
+     "material": "PLA-PETG",
+     "parts": [
+      "palm_front_shell",
+      "thumb_distal",
+      "thumb_cmc_base",
+      "pinky_medial",
+      "pinky_distal",
+      "ring_distal",
+      "spool_pull"
+     ],
+     "grams": 190.98,
+     "time": "15h 28m 52s"
+    },
+    {
+     "file": "A1mini_PLA-PETG_plate3",
+     "material": "PLA-PETG",
+     "parts": [
+      "chassis_finger_plate",
+      "chassis_thumb_sled",
+      "thumb_metacarpal",
+      "pinky_proximal",
+      "thumb_proximal",
+      "spool_index",
+      "pinky_finger_base"
+     ],
+     "grams": 152.92,
+     "time": "11h 22m 2s"
+    },
+    {
+     "file": "A1mini_PLA-PETG_plate4",
+     "material": "PLA-PETG",
+     "parts": [
+      "index_proximal",
+      "ring_proximal",
+      "middle_proximal",
+      "index_distal",
+      "middle_distal",
+      "spool_middle",
+      "spool_ring",
+      "spool_pinky",
+      "spool_flex",
+      "ring_finger_base",
+      "index_finger_base",
+      "middle_finger_base",
+      "pinky_mcp_knuckle",
+      "index_mcp_knuckle",
+      "ring_mcp_knuckle",
+      "middle_mcp_knuckle"
+     ],
+     "grams": 123.61,
+     "time": "8h 59m 12s"
+    },
+    {
+     "file": "A1mini_TPU95A_plate1",
+     "material": "TPU95A",
+     "parts": [
+      "palm_pad",
+      "thumb_distal_pad",
+      "pinky_proximal_pad",
+      "ring_proximal_pad",
+      "index_proximal_pad",
+      "middle_proximal_pad",
+      "pinky_distal_pad",
+      "index_distal_pad",
+      "ring_distal_pad",
+      "middle_distal_pad"
+     ],
+     "grams": 76.55,
+     "time": "6h 48m 10s"
+    }
+   ],
+   "unplaced": []
+  }
+ },
+ "orientation": {
+  "middle_mcp_knuckle": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 30,
+   "size_mm": [
+    20.8,
+    17.1,
+    9.6
+   ]
+  },
+  "index_medial": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 1167,
+   "size_mm": [
+    48.3,
+    24.3,
+    22.7
+   ]
+  },
+  "ring_mcp_knuckle": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 30,
+   "size_mm": [
+    20.8,
+    17.1,
+    9.6
+   ]
+  },
+  "middle_distal": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 1045,
+   "size_mm": [
+    45.9,
+    22.0,
+    21.1
+   ]
+  },
+  "thumb_proximal": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 1668,
+   "size_mm": [
+    61.4,
+    31.7,
+    32.8
+   ]
+  },
+  "middle_proximal": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 2223,
+   "size_mm": [
+    75.3,
+    29.9,
+    24.6
+   ]
+  },
+  "index_distal_pad": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 572,
+   "size_mm": [
+    29.3,
+    18.2,
+    20.8
+   ]
+  },
+  "pinky_proximal_pad": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 865,
+   "size_mm": [
+    33.1,
+    18.6,
+    23.8
+   ]
+  },
+  "index_proximal_pad": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 865,
+   "size_mm": [
+    33.0,
+    18.5,
+    23.8
+   ]
+  },
+  "ring_proximal_pad": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 865,
+   "size_mm": [
+    33.0,
+    18.5,
+    23.8
+   ]
+  },
+  "ring_distal_pad": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 567,
+   "size_mm": [
+    29.3,
+    18.2,
+    20.8
+   ]
+  },
+  "index_mcp_knuckle": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 23,
+   "size_mm": [
+    20.8,
+    17.1,
+    9.6
+   ]
+  },
+  "ring_distal": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 1045,
+   "size_mm": [
+    45.9,
+    22.0,
+    21.1
+   ]
+  },
+  "ring_finger_base": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 399,
+   "size_mm": [
+    28.7,
+    17.1,
+    19.5
+   ]
+  },
+  "thumb_cmc_base": {
+   "why": "a CMC joint axis vertical",
+   "overhang_mm2": 1203,
+   "size_mm": [
+    49.6,
+    27.7,
+    43.9
+   ]
+  },
+  "pinky_medial": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 1167,
+   "size_mm": [
+    48.2,
+    24.2,
+    22.7
+   ]
+  },
+  "pinky_proximal": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 2206,
+   "size_mm": [
+    75.3,
+    29.9,
+    24.6
+   ]
+  },
+  "index_distal": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 1043,
+   "size_mm": [
+    45.9,
+    22.0,
+    21.1
+   ]
+  },
+  "thumb_distal": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 1416,
+   "size_mm": [
+    53.5,
+    28.9,
+    30.3
+   ]
+  },
+  "thumb_metacarpal": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 2746,
+   "size_mm": [
+    69.3,
+    37.7,
+    34.4
+   ]
+  },
+  "ring_medial": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 1167,
+   "size_mm": [
+    48.3,
+    24.3,
+    22.7
+   ]
+  },
+  "pinky_finger_base": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 396,
+   "size_mm": [
+    28.7,
+    17.1,
+    19.5
+   ]
+  },
+  "index_proximal": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 2172,
+   "size_mm": [
+    75.3,
+    29.9,
+    24.6
+   ]
+  },
+  "pinky_distal": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 1044,
+   "size_mm": [
+    45.9,
+    22.0,
+    21.1
+   ]
+  },
+  "pinky_mcp_knuckle": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 23,
+   "size_mm": [
+    20.9,
+    17.2,
+    9.6
+   ]
+  },
+  "middle_distal_pad": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 566,
+   "size_mm": [
+    29.2,
+    18.2,
+    20.8
+   ]
+  },
+  "thumb_distal_pad": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 903,
+   "size_mm": [
+    38.5,
+    23.7,
+    29.8
+   ]
+  },
+  "middle_proximal_pad": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 700,
+   "size_mm": [
+    33.0,
+    18.5,
+    23.8
+   ]
+  },
+  "pinky_distal_pad": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 567,
+   "size_mm": [
+    29.4,
+    18.2,
+    20.8
+   ]
+  },
+  "index_finger_base": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 401,
+   "size_mm": [
+    28.7,
+    17.1,
+    19.5
+   ]
+  },
+  "middle_finger_base": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 398,
+   "size_mm": [
+    28.6,
+    17.1,
+    19.5
+   ]
+  },
+  "ring_proximal": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 2206,
+   "size_mm": [
+    75.3,
+    29.9,
+    24.6
+   ]
+  },
+  "middle_medial": {
+   "why": "joint axis vertical: round pin holes, layers along the tendon",
+   "overhang_mm2": 1167,
+   "size_mm": [
+    48.3,
+    24.3,
+    22.7
+   ]
+  },
+  "spool_index": {
+   "why": "axis vertical, groove printed round",
+   "overhang_mm2": 154,
+   "size_mm": [
+    31.7,
+    31.6,
+    8.0
+   ]
+  },
+  "spool_middle": {
+   "why": "axis vertical, groove printed round",
+   "overhang_mm2": 154,
+   "size_mm": [
+    31.7,
+    31.6,
+    8.0
+   ]
+  },
+  "spool_ring": {
+   "why": "axis vertical, groove printed round",
+   "overhang_mm2": 154,
+   "size_mm": [
+    31.7,
+    31.6,
+    8.0
+   ]
+  },
+  "spool_pinky": {
+   "why": "axis vertical, groove printed round",
+   "overhang_mm2": 154,
+   "size_mm": [
+    31.7,
+    31.6,
+    8.0
+   ]
+  },
+  "spool_flex": {
+   "why": "axis vertical, groove printed round",
+   "overhang_mm2": 177,
+   "size_mm": [
+    27.0,
+    26.9,
+    8.0
+   ]
+  },
+  "spool_pull": {
+   "why": "axis vertical, groove printed round",
+   "overhang_mm2": 184,
+   "size_mm": [
+    28.0,
+    27.9,
+    8.0
+   ]
+  },
+  "thumb_abd_lever": {
+   "why": "flat, linkage loads in the layer plane",
+   "overhang_mm2": 149,
+   "size_mm": [
+    30.4,
+    15.0,
+    9.5
+   ]
+  },
+  "thumb_abd_link": {
+   "why": "flat, linkage loads in the layer plane",
+   "overhang_mm2": 0,
+   "size_mm": [
+    64.2,
+    10.9,
+    4.1
+   ]
+  },
+  "chassis_finger_plate": {
+   "why": "flat plate",
+   "overhang_mm2": 3207,
+   "size_mm": [
+    109.0,
+    80.0,
+    10.3
+   ]
+  },
+  "chassis_thumb_sled": {
+   "why": "least overhang",
+   "overhang_mm2": 2910,
+   "size_mm": [
+    120.6,
+    53.3,
+    61.5
+   ]
+  },
+  "palm_rear_shell": {
+   "why": "parting face on the bed",
+   "overhang_mm2": 18570,
+   "size_mm": [
+    152.8,
+    141.9,
+    79.4
+   ]
+  },
+  "palm_front_shell": {
+   "why": "parting face on the bed",
+   "overhang_mm2": 13715,
+   "size_mm": [
+    139.0,
+    139.0,
+    46.9
+   ]
+  },
+  "palm_pad": {
+   "why": "least overhang",
+   "overhang_mm2": 195,
+   "size_mm": [
+    121.0,
+    25.5,
+    101.5
+   ]
+  }
+ }
+}
