@@ -35,7 +35,11 @@ LINK_NAMES = {0: "palm", 16: "thumb_cmc_base", 15: "thumb_metacarpal", 14: "thum
 for f, (a, b, c) in FINGER_LINKS.items():
     LINK_NAMES.update({a: f + "_proximal", b: f + "_medial", c: f + "_distal"})
 
-LIMITS = {"thumb_abd": 100, "thumb_flex": 55, "thumb_mcp": 90, "thumb_ip": 90}
+# Joint angles are relative to the pose of the upstream STEP. For thumb abduction that pose is
+# URDF abd = 55 deg, so the URDF range 0..100 deg is -55..+45 here (-55 = thumb fully open).
+ABD_STEP_URDF = 55
+ABD_MIN, ABD_MAX = -ABD_STEP_URDF, 100 - ABD_STEP_URDF
+LIMITS = {"thumb_abd": ABD_MAX, "thumb_flex": 55, "thumb_mcp": 90, "thumb_ip": 90}
 for f in FINGER_LINKS:
     for s in ("mcp", "pip", "dip"):
         LIMITS[f"{f}_{s}"] = 90

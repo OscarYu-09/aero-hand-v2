@@ -4,16 +4,47 @@
  * bearing seats : any printed bore that holds a 683ZZ by its OD is re-bored to 3.5 + BEARING_CLR_R
  * M3 screws     : heat-set insert pocket where there is enough material, otherwise the printed
                    part is relieved to the screw's own form (self-tapping) and reported
+
+build.py saves the parts as they are before this stage (cache/pre_fdm) and then calls run_stage();
+`python fdm.py` repeats only this stage.
 """
+import json, os, time
 import numpy as np
 import cadquery as cq
+from scipy.spatial import cKDTree
 from OCP.BRepAdaptor import BRepAdaptor_Surface
+from OCP.BRepClass3d import BRepClass3d_SolidClassifier
+from OCP.BinTools import BinTools
 from OCP.GeomAbs import GeomAbs_Cylinder
+from OCP.TopAbs import TopAbs_IN
+from OCP.TopoDS import TopoDS_Shape
+from OCP.gp import gp_Pnt
 
 from params import *
-from common import V, cyl_between, volume
+import common
+from common import V, CACHE, cyl_between, volume, cut_all, repaired, is_valid
 
 INSERT_M3_R, INSERT_M3_L = 2.0, 4.5
+
+
+def save(d, parts, meta):
+    os.makedirs(d, exist_ok=True)
+    for f in os.listdir(d):
+        os.remove(os.path.join(d, f))
+    manifest = []
+    for p in parts:
+        BinTools.Write_s(p["shape"].wrapped, os.path.join(d, p["name"] + ".brep"))
+        manifest.append(dict(name=p["name"], link=p["link"], kind=p["kind"], volume=volume(p["shape"])))
+    json.dump(dict(meta, parts=manifest), open(os.path.join(d, "manifest.json"), "w"), indent=1)
+
+
+def load(d):
+    meta = json.load(open(os.path.join(d, "manifest.json")))
+    parts = []
+    for p in meta["parts"]:
+        s = TopoDS_Shape(); BinTools.Read_s(s, os.path.join(d, p["name"] + ".brep"))
+        parts.append(dict(name=p["name"], link=p["link"], kind=p["kind"], shape=cq.Shape.cast(s)))
+    return meta, parts
 
 
 def cylinders(shape):
@@ -35,21 +66,35 @@ def touches(a, b):
     return np.all(a[0] < b[1]) and np.all(b[0] < a[1])
 
 
-def safe_cut(part, tool, log):
-    v0 = volume(part["shape"])
-    try:
-        r = part["shape"].cut(tool)
-    except ValueError:
-        log(f"    !! null cut on {part['name']}"); return
-    v1 = volume(r)
-    if -1.0 < v0 - v1 <= volume(tool) * 1.02 + 1.0:
-        part["shape"] = r
-    else:
-        log(f"    !! implausible cut on {part['name']}: {v0:.0f} -> {v1:.0f}")
+class Probe:
+    """fast 'is something of this part near that line' / 'is this point inside' queries"""
+    def __init__(self, shape):
+        v, t = shape.tessellate(0.05, 0.3)
+        P = np.array([[p.x, p.y, p.z] for p in v]); T = P[np.array(t)]
+        area = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2
+        n = np.minimum((area / 0.06).astype(int) + 1, 4000)
+        rng = np.random.default_rng(0)
+        idx = np.repeat(np.arange(len(T)), n)
+        w = rng.dirichlet((1, 1, 1), len(idx))
+        self.tree = cKDTree(np.vstack([np.einsum("ni,nij->nj", w, T[idx]), P]))
+        self.cls = BRepClass3d_SolidClassifier(shape.wrapped)
+        self.box = bb(shape)
+
+    def inside(self, p):
+        if not (np.all(p > self.box[0]) and np.all(p < self.box[1])):
+            return False
+        self.cls.Perform(gp_Pnt(*[float(x) for x in p]), 1e-6)
+        return self.cls.State() == TopAbs_IN
+
+    def near_line(self, p0, p1, r):
+        L = np.linalg.norm(p1 - p0)
+        pts = p0 + (p1 - p0) * np.linspace(0, 1, int(L / 0.25) + 2)[:, None]
+        d, _ = self.tree.query(pts, distance_upper_bound=r)
+        return bool(np.isfinite(d).any())
 
 
 def screw_frame(shape):
-    """axis (head -> tip), tip point and length of a scaled screw"""
+    """axis (head -> tip), tip point, length and max radius of a scaled screw"""
     cyls = cylinders(shape)
     o, a, _, _ = max(cyls, key=lambda t: t[3].Area())
     v, _ = shape.tessellate(0.02, 0.2)
@@ -59,8 +104,8 @@ def screw_frame(shape):
     lo, hi = h.min(), h.max()
     r_lo = rad[h < lo + 0.8].max(); r_hi = rad[h > hi - 0.8].max()
     if r_lo > r_hi:                              # head at the low end: axis already points to the tip
-        return a, o + a * hi, hi - lo
-    return -a, o + a * lo, hi - lo
+        return a, o + a * hi, hi - lo, rad.max()
+    return -a, o + a * lo, hi - lo, rad.max()
 
 
 def ring_fill(hosts, tip, a, length, r0, r1):
@@ -72,58 +117,94 @@ def ring_fill(hosts, tip, a, length, r0, r1):
             for th in np.linspace(0, 2 * np.pi, 10, endpoint=False):
                 p = tip - a * t + r * (np.cos(th) * u + np.sin(th) * w)
                 n += 1
-                if any(np.all(p > lo) and np.all(p < hi) and s["shape"].isInside(V(*p)) for s, (lo, hi) in hosts):
+                if any(pr.inside(p) for _, pr in hosts):
                     hit += 1
     return hit / n
 
 
-def apply(PARTS, log):
-    printed = [p for p in PARTS if p["kind"] in ("printed", "pad")]
+def apply(parts, log):
+    printed = [p for p in parts if p["kind"] in ("printed", "pad")]
     report = dict(dowel_holes=0, bearing_seats=0, m3_inserts=0, m3_selftap=[])
+    probes = {}
+    boxes = {p["name"] + str(i): bb(p["shape"]) for i, p in enumerate(printed)}
+    tools = [[] for _ in printed]
 
-    for pin in [p for p in PARTS if p["name"].startswith("dowel_")]:
+    def probe(i):
+        if i not in probes:
+            probes[i] = Probe(printed[i]["shape"])
+        return probes[i]
+
+    def nearby(box):
+        return [i for i, p in enumerate(printed) if touches(box, boxes[p["name"] + str(i)])]
+
+    for pin in [p for p in parts if p["name"].startswith("dowel_")]:
         d, L = (float(x) for x in pin["name"].split("_")[1].split("x"))
         _, a, _, _ = cylinders(pin["shape"])[0]
         lo, hi = bb(pin["shape"]); c = (lo + hi) / 2
         bore = cyl_between(c - a * (L / 2 + 0.3), c + a * (L / 2 + 0.3), d / 2 + PIN_CLR_R)
-        for p in printed:
-            if touches(bb(bore), bb(p["shape"])) and volume(p["shape"].intersect(bore)) > 0.01:
-                safe_cut(p, bore, log); report["dowel_holes"] += 1
-    log("  dowel bores opened:", report["dowel_holes"])
+        for i in nearby(bb(bore)):
+            if probe(i).near_line(c - a * (L / 2), c + a * (L / 2), d / 2 + PIN_CLR_R - 0.02):
+                tools[i].append(bore); report["dowel_holes"] += 1
+    log("  dowel bores:", report["dowel_holes"])
 
-    for br in [p for p in PARTS if p["name"].startswith("bearing_")]:
+    for br in [p for p in parts if p["name"].startswith("bearing_")]:
         _, a, _, _ = cylinders(br["shape"])[0]
         lo, hi = bb(br["shape"]); c = (lo + hi) / 2
-        for p in printed:
-            if not touches((lo - 0.5, hi + 0.5), bb(p["shape"])):
-                continue
-            for o, d, r, f in cylinders(p["shape"]):
+        for i in nearby((lo - 0.5, hi + 0.5)):
+            for o, d, r, f in cylinders(printed[i]["shape"]):
                 if abs(abs(d @ a) - 1) < 1e-3 and np.linalg.norm(np.cross(o - c, a)) < 0.15 and 3.4 <= r <= 3.75:
-                    safe_cut(p, cyl_between(c - a * 1.6, c + a * 1.6, 3.5 + BEARING_CLR_R), log)
+                    tools[i].append(cyl_between(c - a * 1.6, c + a * 1.6, 3.5 + BEARING_CLR_R))
                     report["bearing_seats"] += 1
                     break
-    log("  bearing OD seats re-bored:", report["bearing_seats"])
+    log("  bearing OD seats to re-bore:", report["bearing_seats"])
 
-    screws = [p for p in PARTS if p["name"].startswith(("screw_M3x15_csk", "screw_M3_selftap", "screw_M3_flanged"))]
+    screws = [p for p in parts if p["name"].startswith(("screw_M3x15_csk", "screw_M3_selftap", "screw_M3_flanged"))]
     inserts = []
     for s in screws:
-        a, tip, length = screw_frame(s["shape"])
+        a, tip, length, rmax = screw_frame(s["shape"])
         L = min(INSERT_M3_L, max(length - 2.0, 2.0))
-        hosts = [(p, bb(p["shape"])) for p in printed if touches(bb(s["shape"]), bb(p["shape"]))]
+        hosts = [(i, probe(i)) for i in nearby(bb(s["shape"]))]
         fill = ring_fill(hosts, tip, a, L, 2.4, 2.9) if hosts else 0.0
         if fill >= 0.8:
             pocket = cyl_between(tip - a * L, tip + a * 0.6, INSERT_M3_R)
-            for p, _ in hosts:
-                safe_cut(p, pocket, log)
             ring = cyl_between(tip - a * L, tip, INSERT_M3_R).cut(cyl_between(tip - a * (L + 1), tip + a, 1.5))
             ring = ring.cut(s["shape"])
             inserts.append(dict(name=f"insert_M3_{len(inserts)+1}", shape=ring, link=s["link"], kind="hardware"))
             report["m3_inserts"] += 1
         else:
+            pocket = None
             report["m3_selftap"].append((s["name"], round(float(fill), 2)))
-        for p, _ in hosts:                       # relieve the shank / head
-            if volume(p["shape"].intersect(s["shape"])) > 1e-3:
-                safe_cut(p, s["shape"], log)
-    PARTS.extend(inserts)
+        for i, pr in hosts:                       # relieve the shank / head and open the insert pocket
+            crosses = pr.near_line(tip - a * length, tip, rmax - 0.02) or any(pr.inside(tip - a * t) for t in np.linspace(0, length, 8))
+            if crosses:
+                tools[i].append(s["shape"])
+            if pocket is not None and pr.near_line(tip - a * L, tip, INSERT_M3_R + 0.3):
+                tools[i].append(pocket)
     log("  M3 heat-set inserts:", report["m3_inserts"], " self-tapping:", report["m3_selftap"])
+
+    common.LOG = log
+    for i, p in enumerate(printed):
+        if tools[i]:
+            t0 = time.time()
+            p["shape"] = cut_all(p["shape"], tools[i], p["name"])
+            if time.time() - t0 > 30:
+                log(f"    {p['name']}: {len(tools[i])} cuts, {time.time() - t0:.0f} s")
+    parts.extend(inserts)
     return report
+
+
+def run_stage(log):
+    meta, parts = load(os.path.join(CACHE, "pre_fdm"))
+    report = apply(parts, log)
+    for p in parts:
+        if p["kind"] in ("printed", "pad"):
+            p["shape"] = repaired(p["shape"])
+    invalid = [p["name"] for p in parts if p["kind"] in ("printed", "pad") and not is_valid(p["shape"])]
+    log("  printable parts that fail the OCC validity check:", invalid)
+    save(os.path.join(CACHE, "v2parts"), parts, dict(meta, fdm=report, invalid=invalid))
+    log("saved", len(parts), "parts")
+
+
+if __name__ == "__main__":
+    T0 = time.time()
+    run_stage(lambda *a: print(f"[{time.time()-T0:6.1f}s]", *a, flush=True))

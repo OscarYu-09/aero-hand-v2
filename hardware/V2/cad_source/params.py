@@ -20,6 +20,16 @@ SPOOL = {                             # travel needed = upstream travel * SCALE
     "flex": (12.0, 13.5), "pull": (12.5, 14.0),
 }
 SPOOL_H = 8.0                         # spool thickness
-GROOVE_ABOVE_CASE = 6.5               # tendon groove centre above case top face
+GROOVE_ABOVE_CASE = 7.0               # tendon groove centre above case top face
 
-WALL = 3.0                            # palm shell wall
+WALL = 2.4                            # palm shell wall
+
+# ---- clearance and FDM print compensation ----------------------------------------
+MIN_CLR = 1.5                   # moving parts / free tendons to anything they must not touch
+CORD_R = 0.4                    # 0.8 mm braided tendon
+PIN_CLR_R = 0.15                # radial clearance of dowel bores (1.5 / 3.0 mm pins)
+BEARING_CLR_R = 0.20            # radial clearance of a 683ZZ outer-ring seat
+
+# ---- stiffening ribs of the palm shells ------------------------------------------
+RIB_T, RIB_H = 1.6, 3.0
+RIB_PITCH_X, RIB_PITCH_Z = 22.0, 26.0

@@ -79,3 +79,115 @@ def tube(points, r):
     for p in parts[1:]:
         s = s.fuse(p)
     return s
+
+
+def drop_slivers(shape, min_shell=1.0, min_solid=20.0):
+    """Remove zero-volume shells and crumbs that OCC booleans leave behind (they poison later booleans)."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeSolid
+    from OCP.BRep import BRep_Tool
+    from OCP.GProp import GProp_GProps
+    from OCP.BRepGProp import BRepGProp
+    from OCP.TopoDS import TopoDS
+
+    def signed(sh):
+        p = GProp_GProps(); BRepGProp.VolumeProperties_s(sh.wrapped, p); return p.Mass()
+
+    out, changed = [], False
+    for so in shape.Solids():
+        shells = [(signed(sh), sh) for sh in so.Shells()]
+        good = [t for t in shells if abs(t[0]) > min_shell and BRep_Tool.IsClosed_s(t[1].wrapped)]
+        if not good or max(t[0] for t in good) < min_solid:
+            changed = True; continue
+        if len(good) == len(shells):
+            out.append(so); continue
+        changed = True
+        good.sort(key=lambda t: -t[0])
+        mk = BRepBuilderAPI_MakeSolid(TopoDS.Shell_s(good[0][1].wrapped))
+        for _, sh in good[1:]:
+            mk.Add(TopoDS.Shell_s(sh.wrapped))
+        out.append(cq.Shape.cast(mk.Solid()))
+    if not changed or not out:
+        return shape
+    return out[0] if len(out) == 1 else cq.Compound.makeCompound(out)
+
+
+# ---------------------------------------------------------------- booleans that must stay valid
+LOG = print
+
+
+def is_valid(shape):
+    from OCP.BRepCheck import BRepCheck_Analyzer
+    return BRepCheck_Analyzer(shape.wrapped).IsValid()
+
+
+def scaled_about_centre(shape, k, turn=0.0):
+    from OCP.gp import gp_Trsf, gp_Pnt, gp_Ax1, gp_Dir
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
+    c = shape.Center(); o = gp_Pnt(c.x, c.y, c.z)
+    t = gp_Trsf(); t.SetScale(o, k)
+    if turn:                                     # moves the seam of a cylindrical boss / bore
+        r = gp_Trsf(); r.SetRotation(gp_Ax1(o, gp_Dir(0, 1, 0)), np.radians(turn)); t.Multiply(r)
+    return cq.Shape.cast(BRepBuilderAPI_Transform(shape.wrapped, t, True).Shape())
+
+
+def repaired(shape):
+    """drop OCC debris and, if still invalid, run ShapeFix"""
+    shape = drop_slivers(shape)
+    if not is_valid(shape):
+        from OCP.ShapeFix import ShapeFix_Shape
+        f = ShapeFix_Shape(shape.wrapped); f.Perform()
+        r = cq.Shape.cast(f.Shape())
+        if is_valid(r) and abs(volume(r) - volume(shape)) < max(5.0, 0.002 * volume(shape)):
+            return r
+    return shape
+
+
+def cut_all(shape, tools, label=""):
+    """Boolean difference that must come out *valid*.
+
+    All tools are tried in one operation; if OCC returns something null, implausible or invalid the list
+    is bisected, and a single offending tool is nudged by a few hundredths of a millimetre.
+    """
+    if not tools:
+        return shape
+    v0 = volume(shape)
+
+    def good(r, lim):
+        return r is not None and -5.0 < v0 - volume(r) <= lim * 1.02 + 5.0 and is_valid(r)
+
+    def attempt(*t, **kw):
+        try:
+            return repaired(shape.cut(*t, **kw))
+        except ValueError:                      # OCC returned a null shape
+            return None
+
+    r = attempt(*tools)
+    if good(r, sum(volume(t) for t in tools)):
+        return r
+    if len(tools) > 1:
+        h = len(tools) // 2
+        return cut_all(cut_all(shape, tools[:h], label), tools[h:], label)
+    t = tools[0]
+    for k, dv, turn, tol in ((1.0, (0.03, 0.02, 0.01), 0, None), (1.003, (0, 0, 0), 23, None), (1.0, (0, 0, 0), 0, 1e-3),
+                             (1.0, (-0.04, 0.05, -0.03), 41, None), (1.008, (0.02, -0.03, 0.02), 0, 5e-3), (1.02, (0, 0, 0), 67, None)):
+        u = scaled_about_centre(t, k, turn).translate(V(*dv))
+        r = attempt(u) if tol is None else attempt(u, tol=tol)
+        if good(r, volume(t) * k ** 3):
+            return r
+    LOG(f"    !! tool in {label} could not be applied cleanly (volume {volume(t):.0f} at {np.round(t.Center().toTuple(), 1)})")
+    return shape
+
+
+def fuse_valid(shape, add_, label=""):
+    """union that must come out valid; the added boss is nudged if OCC trips on coincident geometry"""
+    v0 = volume(shape)
+    for k, dv, turn in ((1.0, (0, 0, 0), 0), (1.0, (0.03, 0.02, 0.01), 0), (1.0, (0, 0, 0), 37), (1.004, (0, 0, 0), 71),
+                        (0.996, (-0.03, 0.02, -0.02), 13), (1.012, (0, 0, 0), 0), (1.03, (0.05, 0, 0.05), 53), (0.97, (0, 0.04, 0), 29)):
+        try:
+            r = repaired(shape.fuse(scaled_about_centre(add_, k, turn).translate(V(*dv))))
+        except ValueError:
+            continue
+        if is_valid(r) and v0 - 5.0 <= volume(r) <= v0 + volume(add_) * 1.1 + 5.0:
+            return r
+    LOG(f"    !! {label} could not be fused cleanly at {np.round(add_.Center().toTuple(), 1)}")
+    return shape

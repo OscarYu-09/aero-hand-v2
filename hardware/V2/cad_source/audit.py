@@ -15,16 +15,18 @@ from OCP.BRepBndLib import BRepBndLib
 from OCP.Bnd import Bnd_Box
 
 from common import CACHE, volume, V
-from kin import AXES, link_transforms, rot
+from kin import AXES, ABD_MIN, ABD_MAX, link_transforms, rot
 
 TOL = 1e-3                                   # mm^3
 PARTS_DIR = os.path.join(CACHE, "v2parts")
-FIST_THUMB = dict(thumb_abd=60, thumb_flex=30, thumb_mcp=40, thumb_ip=40)
+FIST_THUMB = dict(thumb_abd=25, thumb_flex=30, thumb_mcp=40, thumb_ip=40)   # abd relative to STEP pose
 
 
 def pose_angles(name):
-    if name == "open":
+    if name == "rest":                      # pose of the upstream STEP (abd = URDF 55 deg)
         return {}
+    if name == "open":                      # flat hand: thumb fully abducted outwards
+        return dict(thumb_abd=float(ABD_MIN))
     if name in ("fist", "half"):
         k = 1.0 if name == "fist" else 0.5
         q = {f"{f}_{s}": 90 * k for f in ("index", "middle", "ring", "pinky") for s in ("mcp", "pip", "dip")}

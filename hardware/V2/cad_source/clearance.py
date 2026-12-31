@@ -11,6 +11,7 @@ idler bearings and guide holes, joint mating faces).
 usage: python clearance.py [out.json]
 """
 import json, os, sys
+from multiprocessing import Pool
 import numpy as np
 import cadquery as cq
 from OCP.BRepExtrema import BRepExtrema_DistShapeShape
@@ -20,6 +21,7 @@ from common import V, tube
 from servos import SERVOS, place
 from ds3215 import cyl
 from audit import load_parts, posed, bbox
+from kin import ABD_MIN, ABD_MAX
 
 MIN_CLR = 1.5
 CORD_R = 0.4
@@ -35,60 +37,63 @@ def near(a, b, m):
     return np.all(a[0] < b[1] + m) and np.all(b[0] < a[1] + m)
 
 
-def against(label, shape, parts, skip, results, need=MIN_CLR):
-    bb = bbox(shape); best = (99.0, None)
+_JOBS = []                                     # (group, label, moving shape, other shape, other name)
+
+
+def against(group, label, shape, parts, skip, need=MIN_CLR):
+    bb = bbox(shape)
     for p in parts:
         if p["kind"] == "flex" or any(p["name"].startswith(s) for s in skip):
             continue
-        if not near(bb, p["bb"], need):
-            continue
-        d = dist(shape, p["shape"])
-        if d < best[0]:
-            best = (d, p["name"])
-        if d < need - 1e-3:
-            results.append(dict(moving=label, other=p["name"], distance=round(d, 3)))
-    return best
+        if near(bb, p["bb"], need + 1.0):
+            _JOBS.append((group, label, shape, p["shape"], p["name"]))
+
+
+def _work(i):
+    group, label, a, b, name = _JOBS[i]
+    return group, label, name, dist(a, b)
 
 
 def run():
     meta, parts = load_parts()
     for p in parts:
         p["bb"] = bbox(p["shape"])
-    bad = []; summary = {}
+    _JOBS.clear()
 
     for n in SERVOS:
         if n not in SPOOL:
             continue
         z0 = GROOVE_ABOVE_CASE - SPOOL_H / 2
         sweep = place(cyl(SPOOL[n][1], z0, z0 + SPOOL_H), n)
-        summary[f"spool_{n}"] = against(f"spool_{n}", sweep, parts, (f"spool_{n}", f"DS3215_{n}", f"screw_M3x8_spool_{n}"), bad)
+        against(f"spool_{n}", f"spool_{n}", sweep, parts, (f"spool_{n}", f"DS3215_{n}", f"screw_M3x8_spool_{n}"))
 
     linkage_skip = ("thumb_abd_lever", "thumb_abd_link", "screw_M3_pivot", "screw_M3x8_abd", "insert_M3_pivot",
-                    "nut_M3_pivot", "spacer_pivot", "DS3215_abd", "thumb_cmc_base")
-    for th in range(0, 101, 10):
+                    "dowel_3x10_abd", "dowel_3x14", "DS3215_abd", "thumb_cmc_base")
+    for th in range(ABD_MIN, ABD_MAX + 1, 10):
         P = posed(meta, parts, dict(thumb_abd=float(th)))
         static = [dict(p, bb=q["bb"]) for p, q in zip(P, parts) if p["link"] == 0]
         for m in P:
             if m["name"].startswith(("thumb_abd_lever", "thumb_abd_link", "screw_M3_pivot", "screw_M3x8_abd")):
-                b = against(f"{m['name']}@{th}", m["shape"], static, linkage_skip, bad)
-                key = m["name"]
-                if key not in summary or b[0] < summary[key][0]:
-                    summary[key] = b
+                against(m["name"], f"{m['name']}@{th}", m["shape"], static, linkage_skip)
 
     for name, path in meta["tendons"].items():
         pts = [np.array(q) for q in path]
         seg = tube([tuple(q) for q in pts], CORD_R)
-        skip = (f"spool_{name}", "bearing_683ZZ", "dowel_", "tendon", f"screw_M3x8_spool_{name}")
-        summary[f"tendon_{name}"] = against(f"tendon_{name}", seg, parts, skip, bad)
+        against(f"tendon_{name}", f"tendon_{name}", seg, parts, (f"spool_{name}", "bearing_683ZZ", "dowel_", "tendon", f"screw_M3x8_spool_{name}"))
 
     cases = [p for p in parts if p["kind"] == "servo"]
-    m = (99.0, None)
     for i, a in enumerate(cases):
         for b in cases[i + 1:]:
-            d = dist(a["shape"], b["shape"])
-            if d < m[0]:
-                m = (d, f"{a['name']} / {b['name']}")
-    summary["servo_to_servo"] = m
+            _JOBS.append(("servo_to_servo", a["name"], a["shape"], b["shape"], b["name"]))
+
+    print(len(_JOBS), "distance jobs", flush=True)
+    summary, bad = {}, []
+    with Pool(os.cpu_count()) as pool:
+        for group, label, name, d in pool.imap_unordered(_work, range(len(_JOBS)), chunksize=1):
+            if group not in summary or d < summary[group][0]:
+                summary[group] = (d, f"{label} / {name}")
+            if d < MIN_CLR - 1e-3 and group != "servo_to_servo":
+                bad.append(dict(moving=label, other=name, distance=round(d, 3)))
     return summary, bad
 
 

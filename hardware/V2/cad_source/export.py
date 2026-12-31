@@ -33,7 +33,8 @@ def base_name(n):
     n = re.sub(r"(screw_M4x10)_(index|middle|ring|pinky|flex|pull|abd)", r"\1", n)
     n = re.sub(r"(screw_M3x8)_spool_.*", r"\1", n)
     n = re.sub(r"screw_M3x8_abd_lever", "screw_M3x8", n)
-    n = re.sub(r"(insert_M4)_.*", r"\1", n)
+    n = re.sub(r"(insert_M4)_(index|middle|ring|pinky|flex|pull|abd).*", r"\1", n)
+    n = re.sub(r"(insert_M3)_.*", r"\1", n)
     n = re.sub(r"(bearing_683ZZ)_idler_.*", r"\1", n)
     n = re.sub(r"(dowel_3x10)_idler_.*", r"\1", n)
     return n
@@ -51,7 +52,7 @@ if __name__ == "__main__":
     asm = cq.Assembly(name="AERO_HAND_V2")
     for p in parts:
         asm.add(cq.Workplane().add(p["shape"]), name=p["name"], color=cq.Color(*colour(p)))
-    asm.export(os.path.join(STEP_DIR, "AERO_HAND_V2.step"))
+    asm.export(os.path.join(STEP_DIR, "AERO_HAND_V2.step"), write_pcurves=False)
     print("assembly STEP written,", len(parts), "components")
 
     n_stl = 0
@@ -69,20 +70,20 @@ if __name__ == "__main__":
             b = base_name(p["name"]); qty[b] += 1
             sizes.setdefault(b, []).append(axial_size(p["shape"]))
     notes = {
-        "bearing_683ZZ": "3 x 7 x 3 mm ball bearing (joint pulleys and palm idlers)",
-        "insert_M4": "M4 heat-set insert, OD 5.6 x 6 mm (servo tabs)",
+        "bearing_683ZZ": "3 x 7 x 3 mm ball bearing, used as a free-running cord pulley (joints and palm idlers)",
+        "insert_M3": "M3 heat-set insert, OD 4.6 x 4 mm (hole modelled 4.0 x 4.5)",
         "insert_M4_shell": "M4 heat-set insert, OD 5.6 x 6 mm (front shell)",
         "insert_M4_chassis": "M4 heat-set insert, OD 5.6 x 6 mm (finger plate / thumb sled)",
+        "insert_M4": "M4 heat-set insert, OD 5.6 x 6 mm (servo tabs)",
         "screw_M4x10": "M4 x 10 socket head (servo mounting tabs)",
-        "screw_M3x8": "M3 x 8 socket head (spools and abduction lever to 25T spline)",
+        "screw_M3x8": "M3 x 8 socket head (spools and abduction lever to the 25T spline)",
         "screw_M4x20_shell": "M4 x 20 socket head (dorsal shell to palmar shell)",
         "screw_M4x12_fingerplate": "M4 socket head, dorsal shell to finger plate (length: see size column)",
         "screw_M4x10_sled": "M4 socket head, dorsal shell to thumb sled (length: see size column)",
-        "screw_M3_pivot1": "M3 pivot screw, abduction lever to link",
-        "screw_M3_pivot2": "M3 pivot screw, link to thumb CMC base",
         "screw_M3_selftap": "M3 self-tapping screw (replaces upstream M2)",
         "screw_M3_flanged": "M3 flanged screw (replaces upstream M2)",
         "screw_M3x15_csk": "M3 countersunk, finger base mounting (replaces upstream M2)",
+        "dowel_3x10_abd": "3 x 10 mm steel dowel, abduction lever to link",
         "spring": "joint return spring, upstream geometry x1.5 (custom / closest stock size)",
     }
     rows = [("item", "qty", "size_mm (length x max dia, as modelled)", "description"),
@@ -100,7 +101,7 @@ if __name__ == "__main__":
              ]
     for p in sorted({re.sub(r"_\d+$", "", p["name"]) for p in parts if printable(p)}):
         k = sum(1 for q in parts if printable(q) and re.sub(r"_\d+$", "", q["name"]) == p)
-        rows.append((f"PRINT {p}", k, "-", "TPU / cast silicone" if p.endswith("pad") else "PETG / PA-CF, see ASSEMBLY.md"))
+        rows.append((f"PRINT {p}", k, "-", "TPU / cast silicone" if p.endswith("pad") else "PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"))
     with open(os.path.join(ROOT, "BOM_V2.csv"), "w", newline="") as f:
         csv.writer(f).writerows(rows)
     print("BOM rows", len(rows) - 1)
