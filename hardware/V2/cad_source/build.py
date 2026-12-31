@@ -187,23 +187,6 @@ zs = BOSS_H + SPL_H
 scr = lcyl(3.0, CB_Z, CB_Z + 3.0).fuse(lcyl(1.25, zs - 5.5, CB_Z))
 add("screw_M3x8_abd_lever", place(scr, "abd"), 17, "fastener")
 
-# clearance envelopes of the moving linkage over the whole 0..100 deg range
-def linkage_sweep():
-    lv = slot2d((0, 0), p1l, 10.0, 6.0, 5.5, LEVER_Z[0] - 0.8, LEVER_Z[1] + 0.8)
-    bar = slot2d(p1l, p2l, 6.0, 6.0, 4.5, BAR_Z[0] - 0.8, BAR_Z[1] + 2.8)
-    lvw = place(lv.clean(), "abd"); barw = place(bar.clean(), "abd")
-    lv = lv.fuse(lcyl(8.5, 1.2, HUB_Z1 + 1.8))
-    lvw = place(lv.clean(), "abd")
-    out = []
-    for th in range(0, 101, 10):
-        M = rot(S_abd, a_ax, th)
-        p1 = M[:3, :3] @ P1 + M[:3, 3]
-        out.append(lvw.rotate(V(*S_abd), V(*(S_abd + a_ax)), th))
-        out.append(barw.translate(V(*(p1 - P1))))
-    return out
-SWEEP = linkage_sweep()
-
-# thumb CMC base swept over abduction, approximated by faceted convex hulls (keeps booleans fast)
 def hull_solid(points, grow=0.6):
     from scipy.spatial import ConvexHull
     from OCP.ShapeFix import ShapeFix_Solid
@@ -219,6 +202,31 @@ def hull_solid(points, grow=0.6):
     sew.Perform()
     return cq.Shape.cast(ShapeFix_Solid().SolidFromShell(TopoDS.Shell_s(sew.SewedShape())))
 
+# clearance envelopes of the moving linkage over the whole 0..100 deg range
+def linkage_sweep():
+    lv = slot2d((0, 0), p1l, 10.0, 6.0, 5.5, LEVER_Z[0] - 0.8, LEVER_Z[1] + 0.8)
+    bar = slot2d(p1l, p2l, 6.0, 6.0, 4.5, BAR_Z[0] - 0.8, BAR_Z[1] + 2.8)
+    lvw = place(lv.clean(), "abd"); barw = place(bar.clean(), "abd")
+    lv_poses, bar_poses = [], []
+    for th in range(0, 101, 10):
+        M = rot(S_abd, a_ax, th)
+        p1 = M[:3, :3] @ P1 + M[:3, 3]
+        lv_poses.append(lvw.rotate(V(*S_abd), V(*(S_abd + a_ax)), th))
+        bar_poses.append(barw.translate(V(*(p1 - P1))))
+    return lv_poses, bar_poses
+
+LV_POSES, BAR_POSES = linkage_sweep()
+SWEEP_SOLIDS = LV_POSES + BAR_POSES          # exact poses, used for point sampling
+def verts(shapes):
+    out = []
+    for s_ in shapes:
+        v, _ = s_.tessellate(0.2, 0.4)
+        out += [[q.x, q.y, q.z] for q in v]
+    return np.array(out)
+# convex hulls of pose groups: one boolean-friendly solid per 50 deg of travel
+SWEEP = [hull_solid(verts(group[lo:lo + 6]), grow=0.2) for group in (LV_POSES, BAR_POSES) for lo in (0, 5)]
+
+# thumb CMC base swept over abduction, approximated by faceted convex hulls (keeps booleans fast)
 cmc = [p for p in PARTS if p["link"] == 16 and p["kind"] == "printed"]
 CMC_SWEEP = []
 for p in cmc:
@@ -323,7 +331,7 @@ for p in PARTS:
             M = rot(A2pt, a_ax, th); thumb_pts.append(P @ M[:3, :3].T + M[:3, 3])
 thumb_tree = cKDTree(np.vstack(thumb_pts))
 lever_pts = []
-for s in SWEEP:
+for s in SWEEP_SOLIDS:
     v, t = s.tessellate(0.5, 0.5)
     P = np.array([[q.x, q.y, q.z] for q in v]); tri = P[np.array(t)]
     w = np.random.default_rng(0).dirichlet((1, 1, 1), (len(tri), 12))
@@ -365,12 +373,43 @@ a2u = ABD_AXIS_UP
 keep_a2 = cyl_between(A2pin_c - a2u * 33, A2pin_c + a2u * 33, 12.0)
 keep_pinky = box(-85, -54, -24, 7, -60, -28)
 keep_base = box(-90, 70, -16, 40, -40, Z_TOP + 1)        # dorsal anchors of the MCP knuckles
-cavity = cavity.cut(keep_a2).cut(keep_pinky)
+KEEPS = [keep_a2, keep_pinky]
+
+def hollow(shape, label):
+    """remove the palm cavity from a scaled upstream shell but keep the functional regions"""
+    r = shape.cut(cavity)
+    for i, k in enumerate(KEEPS):
+        part = shape.intersect(k)
+        if volume(part) > 1.0:
+            r = r.fuse(part)
+    log(f"  {label}: {volume(shape):.0f} -> {volume(r):.0f} mm3")
+    return r
 log("  cavity valid", cavity.isValid(), "volume", round(volume(cavity)))
 
 def cut_all(shape, tools, label=""):
+    """one boolean for all tools; if the result is implausible, cut one by one and report"""
+    if not tools:
+        return shape
+    v0 = volume(shape); limit = sum(volume(t) for t in tools)
+    def sane(v1, lim):
+        return -50.0 < v0 - v1 <= lim * 1.02 + 5.0
+    def attempt(*t, **kw):
+        try:
+            return shape.cut(*t, **kw)
+        except ValueError:                      # OCC returned a null shape
+            return None
+    r = attempt(*tools)
+    if r is not None and sane(volume(r), limit):
+        return r
+    log(f"    !! multi-cut {label} failed ({'null' if r is None else round(volume(r))}), retrying one by one")
     for i, t in enumerate(tools):
-        shape = shape.cut(t)
+        v0 = volume(shape); r = attempt(t)
+        if r is None or not sane(volume(r), volume(t)):
+            r = attempt(t, tol=1e-3)
+            if r is None or not sane(volume(r), volume(t)):
+                log(f"    !! tool {label}[{i}] skipped: {v0:.0f} -> {'null' if r is None else round(volume(r))}")
+                continue
+        shape = r
     return shape
 
 def main_solids(shape, min_vol=250.0):
@@ -444,6 +483,10 @@ def spread(cands, n):
         d = np.min([np.linalg.norm(P - P[i], axis=1) for i in chosen], axis=0)
         chosen.append(int(np.argmax(d)))
     return [cands[i] for i in chosen]
+
+for _k in KEEPS:
+    _bb = _k.BoundingBox()
+    seated_pts.append((np.array([_bb.xmin, _bb.ymin, _bb.zmin]), np.array([_bb.xmax, _bb.ymax, _bb.zmax])))
 
 PARTING_Y = -3.0
 log("placing front-to-back shell screws (M4)")
@@ -584,10 +627,8 @@ CHASSIS = fp_solids + sled_solids
 
 # ------------------------------------------------------------------ 10. palm shells
 log("rear (dorsal) shell")
-rear = scaled(161)
-rear = rear.cut(cavity)
-log("  cavity removed", rear.isValid())
-rear = cut_all(rear, palm_tools + idler_voids)
+rear = hollow(scaled(161), "rear")
+rear = cut_all(rear, palm_tools + idler_voids, "rear")
 def boss_y(x, z, y0, y1, r=5.0):
     return cyl_between((x, y0, z), (x, y1, z), r).intersect(outer)
 
@@ -615,16 +656,16 @@ for pillars, yb, nm, head in ((FP_PILLARS, PLATE_Y[1], "screw_M4x12_fingerplate"
         back_screw(x, z, hy, yb - 6.0, nm)
         insert_body((x, yb, z), (0, -1, 0), "insert_M4_chassis")
 
-for s in seated + CHASSIS:
-    rear = rear.cut(s)
+rear = cut_all(rear, seated + CHASSIS, "rear3")
 rs = main_solids(rear, 400)
 log("  rear solids", [round(volume(s)) for s in rs])
 for s in rs:
     add("palm_rear_shell", s, 0, "printed")
 
 log("front (palmar) shell")
-front = scaled(168).cut(cavity)
-front = cut_all(front, palm_tools)
+front = hollow(scaled(168), "front")
+front = cut_all(front, palm_tools, "front")
+log("  front volume", round(volume(front)), "solids", [round(volume(x)) for x in front.Solids()])
 adds = [boss_y(x, z, -48.0, PARTING_Y) for x, z, _ in SHELL_SCREWS]
 # clevises that carry the four finger tendon idlers, grown from the palmar wall
 for name, c, a in IDLERS:
@@ -632,13 +673,13 @@ for name, c, a in IDLERS:
         continue
     cl = box(c[0] - 4.8, c[0] + 4.8, -48.0, c[1] + 2.2, c[2] - 3.6, c[2] + 3.6).intersect(outer)
     adds.append(cl.cut(box(c[0] - 1.7, c[0] + 1.7, c[1] - 4.2, c[1] + 5, c[2] - 6, c[2] + 6)))
-for b in adds:
+for i, b in enumerate(adds):
     front = front.fuse(b)
-front = cut_all(front, [CLEAR[n] for n in SERVOS] + SWEEP + list(TUNNELS.values()) + idler_voids)
+    log("    front + add", i, round(volume(b)), "->", round(volume(front)), front.isValid())
+front = cut_all(front, [CLEAR[n] for n in SERVOS] + SWEEP + list(TUNNELS.values()) + idler_voids, "front2")
 for x, z, _ in SHELL_SCREWS:
     front = front.cut(cyl_between((x, PARTING_Y + 1, z), (x, PARTING_Y - 8.0, z), 2.8)).cut(cyl_between((x, PARTING_Y - 8.0, z), (x, PARTING_Y - 11, z), 2.2))
-for s in seated + CHASSIS + rs:
-    front = front.cut(s)
+front = cut_all(front, seated + CHASSIS + rs, "front3")
 fs = main_solids(front, 400)
 log("  front solids", [round(volume(s)) for s in fs])
 for s in fs:
