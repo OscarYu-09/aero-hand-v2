@@ -203,9 +203,33 @@ def linkage_sweep():
     return out
 SWEEP = linkage_sweep()
 
-# thumb CMC base swept over abduction
-cmc = [p for p in PARTS if p["link"] == 16 and p["kind"] in ("printed", "pad")]
-CMC_SWEEP = [p["shape"].rotate(V(*A2pt), V(*(A2pt + a_ax)), th) for p in cmc for th in range(10, 101, 15)]
+# thumb CMC base swept over abduction, approximated by faceted convex hulls (keeps booleans fast)
+def hull_solid(points, grow=0.6):
+    from scipy.spatial import ConvexHull
+    from OCP.ShapeFix import ShapeFix_Solid
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_Sewing
+    from OCP.TopoDS import TopoDS
+    pts = np.unique(np.round(points / 1.5) * 1.5, axis=0)
+    h = ConvexHull(pts); c = pts[h.vertices].mean(0)
+    pts = pts + grow * (pts - c) / np.maximum(np.linalg.norm(pts - c, axis=1), 1e-9)[:, None]
+    h = ConvexHull(pts)
+    sew = BRepBuilderAPI_Sewing(1e-4)
+    for tri in h.simplices:
+        sew.Add(cq.Face.makeFromWires(cq.Wire.makePolygon([V(*pts[i]) for i in tri], close=True)).wrapped)
+    sew.Perform()
+    return cq.Shape.cast(ShapeFix_Solid().SolidFromShell(TopoDS.Shell_s(sew.SewedShape())))
+
+cmc = [p for p in PARTS if p["link"] == 16 and p["kind"] == "printed"]
+CMC_SWEEP = []
+for p in cmc:
+    v, _ = p["shape"].tessellate(0.3, 0.5)
+    P = np.array([[q.x, q.y, q.z] for q in v])
+    for lo in (0, 50):
+        cloud = []
+        for th in range(lo, lo + 51, 10):
+            M = rot(A2pt, a_ax, th); cloud.append(P @ M[:3, :3].T + M[:3, 3])
+        CMC_SWEEP.append(hull_solid(np.vstack(cloud)))
+log("  CMC sweep hulls", len(CMC_SWEEP), [s.isValid() for s in CMC_SWEEP], [round(volume(s)) for s in CMC_SWEEP])
 
 # ------------------------------------------------------------------ 5. palm tendons and idlers
 log("palm tendon routing")
@@ -353,7 +377,7 @@ def main_solids(shape, min_vol=250.0):
     ss = sorted(solids_of(shape, min_vol), key=volume, reverse=True)
     return ss
 
-palm_tools = [CLEAR[n] for n in SERVOS] + list(TUNNELS.values()) + SWEEP + CMC_SWEEP
+palm_tools = [CLEAR[n] for n in SERVOS] + list(TUNNELS.values()) + SWEEP   # scaled upstream walls already clear the CMC base
 idler_voids = [cyl_between(c - a * 2.0, c + a * 2.0, 4.3) for _, c, a in IDLERS]
 idler_voids += [cyl_between(c - a * 5.0, c + a * 5.0, 1.55) for _, c, a in IDLERS]
 link_voids = []
@@ -445,7 +469,7 @@ PLATE_Y = (1.0, 9.0)
 fp = None
 for f in FINGERS:
     x, _, z = L[f]
-    b = box(x - 14.5, x + 14.5, PLATE_Y[0], PLATE_Y[1], z - 22.0, z + 42.0)
+    b = box(x - 14.5, x + 14.5, PLATE_Y[0], PLATE_Y[1], z - 24.0, z + 45.0)
     fp = b if fp is None else fp.fuse(b)
 fp = fp.clean().intersect(loft(WALL + 0.3, -156.0, Z_TOP))
 
@@ -466,30 +490,36 @@ for n in SERVOS:
         for dy in (-HOLE_DX/2, HOLE_DX/2):
             insert_body(to_world(n, (dx, yc + dy, zt)), -R[:, 2], f"insert_M4_{n}")
 
-def chassis_pillars(part_pts_fn, y_back, label, n=4, xr=(-70, 52), zr=(-150, -40), clip=None):
-    out = []
-    for z in np.arange(zr[0], zr[1], 3.0):
+def chassis_pillars(part_pts_fn, y_back, label, n=4, xr=(-70, 52), zr=(-150, -40), r=5.2):
+    out = []; stats = [0, 0, 0, 0, 0]
+    for z in np.arange(zr[0], zr[1], 1.5):
         for x in np.arange(xr[0], xr[1], 2.0):
             if not part_pts_fn(x, z):
                 continue
+            stats[0] += 1
             span = y_span(cavity, x, z)
             if span is None or span[1] < y_back + 3:
                 continue
-            P = sample_cyl((x, y_back + 0.2, z), (x, span[1] + 0.5, z), 5.2)
-            if blocked(P, 0.3).any() or near_seated(P).any():
+            stats[1] += 1
+            P = sample_cyl((x, y_back + 0.2, z), (x, span[1] + 0.5, z), r)
+            if blocked(P, 0.2).any():
                 continue
-            H = sample_cyl((x, y_back - 7.5, z), (x, y_back, z), 3.0)
-            if blocked(H, 0.3).any():
+            stats[2] += 1
+            if near_seated(P, 0.3).any():
+                continue
+            stats[3] += 1
+            H = sample_cyl((x, y_back - 7.5, z), (x, y_back, z), 2.8)
+            if blocked(H, 0.1).any():
                 continue
             out.append((float(x), float(z), span))
     ch = spread(out, n)
-    log(f"  {label} pillars: {len(out)} candidates, chosen", [(x, z) for x, z, _ in ch])
+    log(f"  {label} pillars: stages {stats}, {len(out)} candidates, chosen", [(x, z) for x, z, _ in ch])
     for x, z, _ in ch:
-        seated_pts.append((np.array([x - 5.5, y_back, z - 5.5]), np.array([x + 5.5, 45, z + 5.5])))
+        seated_pts.append((np.array([x - r, y_back, z - r]), np.array([x + r, 45, z + r])))
     return ch
 
 def plate_has(x, z):
-    return inside_solid(fp, [(x + dx, (PLATE_Y[0] + PLATE_Y[1]) / 2, z + dz) for dx, dz in ((0, 0), (4.5, 0), (-4.5, 0), (0, 4.5), (0, -4.5))]).all()
+    return inside_solid(fp, [(x + dx, (PLATE_Y[0] + PLATE_Y[1]) / 2, z + dz) for dx, dz in ((0, 0), (3.5, 0), (-3.5, 0), (0, 3.5), (0, -3.5))]).all()
 
 cut_tools = []
 for n in SERVOS:
@@ -500,7 +530,7 @@ for n in SERVOS:
 fp = cut_all(fp, cut_tools)
 fp = cut_all(fp, list(TUNNELS.values()) + SWEEP + CMC_SWEEP + idler_voids)
 fp = cut_all(fp, [s for s in seated])
-FP_PILLARS = chassis_pillars(plate_has, PLATE_Y[1], "finger plate", 4)
+FP_PILLARS = chassis_pillars(plate_has, PLATE_Y[1], "finger plate", 4, r=4.6)
 for x, z, _ in FP_PILLARS:
     fp = fp.cut(cyl_between((x, PLATE_Y[0] + 1.0, z), (x, PLATE_Y[1] + 0.1, z), 2.8))
 
@@ -565,7 +595,7 @@ adds = []
 for x, z, _ in SHELL_SCREWS:
     adds.append(boss_y(x, z, PARTING_Y, 48.0))
 for x, z, _ in FP_PILLARS:
-    adds.append(boss_y(x, z, PLATE_Y[1], 48.0, 5.2))
+    adds.append(boss_y(x, z, PLATE_Y[1], 48.0, 4.6))
 for x, z, _ in SL_PILLARS:
     adds.append(boss_y(x, z, WEB_Y[1], 48.0, 5.2))
 for b in adds:

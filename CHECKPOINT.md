@@ -17,6 +17,32 @@
 | Loop 2 — 7-Servo Layout & Scaling (`V2_Loop2`) | ⏳ 进行中：layout 已求解；`build.py` 已写好、首次完整运行中；`V2_Loop2` version 尚未创建 |
 | Loop 3 — Geometry Audit & Pose (`V2_Loop3`) | ⬜ |
 | Loop 4 — Release Package (`V2_Loop4_FINAL`) | ⬜ |
+| Loop 5 — Clearance & FDM Tolerance Compensation (`V2_Loop5`) | ⬜ |
+| Loop 6 — Shell Weight Reduction & Tool Access Audit (`V2_Loop6`) | ⬜ |
+| Loop 7 — Bambu Lab Print Plates (`V2_Loop7`) | ⬜ |
+| Loop 8 — Renders & Assembly Manual (`V2_Loop8_FINAL`) | ⬜ |
+
+## 扩展范围：Loop 5–8（2026-12-31 追加，全部完成后才输出 `[AERO-HAND V2 FINISHED]`）
+**Loop 5 (`V2_Loop5`)**
+- 解决 `abd` servo 与 pinky spool 的 0.3 mm 间隙；所有 moving part 和 tendon 在全行程内至少 1.5 mm clearance。
+- FDM 公差参数化进 CAD：`683ZZ` bearing 座 +0.20 mm radial；1.5 / 3.0 mm dowel 孔 +0.15 mm；所有 M3/M4 螺丝配 heat-set insert 或 captive nut pocket。
+- 解释口径：joint 配合面、bearing、pulley、tendon guide channel 属于功能接触，不计入 1.5 mm。
+- 备注：+0.20 mm radial（7.4 mm 孔）很可能是松配合，做成参数并附试配 coupon。
+
+**Loop 6 (`V2_Loop6`)**
+- palm shell 2.4 mm 壁厚 + 1.6 mm 加强筋，servo mounting 保持刚性。
+- 每颗 M3/M4 螺丝验证 >40 mm 直线工具通道，不需拆相邻 finger。
+
+**Loop 7 (`V2_Loop7`)**
+- 打印件定向（少支撑、沿 tendon 受力方向的层强度）。
+- Bambu Lab P1S (256³) 和 A1 mini (180³) 排版 `.STEP` / `.STL`；`PRINT_PLATE_GUIDE.md` 写耗材重量和打印时间估算（注明估算方法）。
+
+**Loop 8 (`V2_Loop8_FINAL`)**
+- 高分辨率渲染：Exploded、Servo X-Ray、Tendon Routing top/side、Open vs Fist。
+- `ASSEMBLY_MANUAL_V2.md`：tendon 穿线顺序、spool 预紧、螺丝长度、683ZZ 位置。
+- Onshape version `V2_Loop8_FINAL`。
+
+注：本计划没有 FEA 步骤，成果不应称为 FEA 验证过。
 
 ## DS3215 尺寸包络 (`hardware/V2/cad_source/ds3215.py`, `hardware/V2/step/DS3215_servo.step`)
 | 项目 | 值 (mm) |
