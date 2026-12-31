@@ -1,0 +1,71 @@
+item,qty,"size_mm (length x max dia, as modelled)",description
+"DS3215 servo, 270 deg, 25T",7,40 x 20 x 40.5,standard-size digital servo; verify dimensions with calipers
+bearing_683ZZ,28,3.0 x 7.0,"3 x 7 x 3 mm ball bearing, used as a free-running cord pulley (joints and palm idlers)"
+dowel_1.5x14,16,14.0 x 1.5,steel dowel pin
+dowel_3x10,5,10.0 x 3.0,steel dowel pin
+dowel_3x10_abd,1,10.0 x 3.0,"3 x 10 mm steel dowel, abduction lever to link"
+dowel_3x14,20,14.0 x 3.0,steel dowel pin
+dowel_3x20,12,20.0 x 3.0,steel dowel pin
+dowel_3x30,4,30.0 x 3.0,steel dowel pin
+dowel_3x45,1,45.0 x 3.0,steel dowel pin
+insert_M3,20,4.5-5.4 x 5.2,"M3 heat-set insert, OD 4.6 x 4 mm (hole modelled 4.0 x 4.5)"
+insert_M4,28,6.0 x 5.2,M4 heat-set insert x 6 mm for a 5.2 mm hole (knurl OD about 5.6) (servo tabs)
+insert_M4_chassis,7,6.0 x 5.4,M4 heat-set insert x 6 mm for a 5.2 mm hole (knurl OD about 5.6) (finger plate / thumb sled)
+insert_M4_shell,6,6.0 x 5.2,M4 heat-set insert x 6 mm for a 5.2 mm hole (knurl OD about 5.6) (front shell)
+screw_M3_selftap,9,11.0 x 6.0,M3 self-tapping screw (replaces upstream M2)
+screw_M3x15_csk,12,15.0 x 5.8,"M3 countersunk, finger base mounting (replaces upstream M2)"
+screw_M3x8,7,10.3 x 6.0,M3 x 8 socket head (spools and abduction lever to the 25T spline)
+screw_M4x10,28,14.0 x 7.1,M4 x 10 socket head (servo mounting tabs)
+screw_M4x10_sled,3,12.1-14.0 x 7.1,"M4 socket head, dorsal shell to thumb sled (length: see size column)"
+screw_M4x12_fingerplate,4,16.0 x 7.1,"M4 socket head, dorsal shell to finger plate (length: see size column)"
+screw_M4x20_shell,6,24.0 x 7.1,M4 x 20 socket head (dorsal shell to palmar shell)
+braided tendon cord 0.8 mm (UHMWPE),about 8 m,-,7 tendons incl. spare length
+crimp sleeves / stopper knots,14,-,tendon terminations
+shim washer 3 x 5 x 0.5,as needed,-,axial play at bearings
+silicone for pads (Shore 10A-30A),about 60 g,-,or print pads in TPU
+PRINT chassis_finger_plate,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT chassis_thumb_sled,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT index_distal,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT index_distal_pad,1,-,TPU / cast silicone
+PRINT index_finger_base,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT index_mcp_knuckle,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT index_medial,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT index_proximal,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT index_proximal_pad,1,-,TPU / cast silicone
+PRINT middle_distal,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT middle_distal_pad,1,-,TPU / cast silicone
+PRINT middle_finger_base,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT middle_mcp_knuckle,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT middle_medial,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT middle_proximal,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT middle_proximal_pad,1,-,TPU / cast silicone
+PRINT palm_front_shell,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT palm_pad,1,-,TPU / cast silicone
+PRINT palm_rear_shell,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT pinky_distal,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT pinky_distal_pad,1,-,TPU / cast silicone
+PRINT pinky_finger_base,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT pinky_mcp_knuckle,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT pinky_medial,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT pinky_proximal,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT pinky_proximal_pad,1,-,TPU / cast silicone
+PRINT ring_distal,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT ring_distal_pad,1,-,TPU / cast silicone
+PRINT ring_finger_base,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT ring_mcp_knuckle,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT ring_medial,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT ring_proximal,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT ring_proximal_pad,1,-,TPU / cast silicone
+PRINT spool_flex,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT spool_index,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT spool_middle,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT spool_pinky,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT spool_pull,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT spool_ring,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT thumb_abd_lever,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT thumb_abd_link,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT thumb_cmc_base,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT thumb_distal,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT thumb_distal_pad,1,-,TPU / cast silicone
+PRINT thumb_metacarpal,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"
+PRINT thumb_proximal,1,-,"PETG / PA-CF, see ASSEMBLY_MANUAL_V2.md"

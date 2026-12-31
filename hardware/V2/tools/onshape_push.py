@@ -30,9 +30,12 @@ def req(method, path, **kw):
 def upload(wid, path, name, assembly=False):
     with open(path, "rb") as f:
         data = {"translate": "true", "flattenAssemblies": "false", "yAxisIsUp": "false",
-                "allowFaultyParts": "true", "storeInDocument": "true", "encodedFilename": name}
+                "allowFaultyParts": "true", "storeInDocument": "true", "encodedFilename": name,
+                "importInBackground": "true"}
         res = req("POST", f"/blobelements/d/{DID}/w/{wid}", files={"file": (name, f, "application/octet-stream")}, data=data)
     tid = res.get("translationId")
+    if not tid:
+        raise SystemExit(f"{name}: uploaded as blob {res.get('id')} but no translation was started")
     for _ in range(600):
         t = req("GET", f"/translations/{tid}")
         if t["requestState"] != "ACTIVE":

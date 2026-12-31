@@ -38,7 +38,10 @@ for f, (a, b, c) in FINGER_LINKS.items():
 # Joint angles are relative to the pose of the upstream STEP. For thumb abduction that pose is
 # URDF abd = 55 deg, so the URDF range 0..100 deg is -55..+45 here (-55 = thumb fully open).
 ABD_STEP_URDF = 55
-ABD_MIN, ABD_MAX = -ABD_STEP_URDF, 100 - ABD_STEP_URDF
+# The linkage keep-outs are swept over the full -55..+45, but at -55 the thumb metacarpal touches the
+# flex servo and its tab screw, so the usable (verified) range is -45..+45 = URDF 10..100 deg.
+ABD_SWEEP_MIN = -ABD_STEP_URDF
+ABD_MIN, ABD_MAX = -45, 100 - ABD_STEP_URDF
 LIMITS = {"thumb_abd": ABD_MAX, "thumb_flex": 55, "thumb_mcp": 90, "thumb_ip": 90}
 for f in FINGER_LINKS:
     for s in ("mcp", "pip", "dip"):

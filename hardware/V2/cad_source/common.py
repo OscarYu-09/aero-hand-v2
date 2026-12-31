@@ -117,7 +117,15 @@ LOG = print
 
 def is_valid(shape):
     from OCP.BRepCheck import BRepCheck_Analyzer
-    return BRepCheck_Analyzer(shape.wrapped).IsValid()
+    from OCP.BRepTools import BRepTools
+    from OCP.BRep import BRep_Tool
+    BRepTools.Clean_s(shape.wrapped)             # a cached render mesh makes the analyzer report false errors
+    if not BRepCheck_Analyzer(shape.wrapped).IsValid():
+        return False
+    # the analyzer accepts open shells, so also insist on closed solids with no loose faces
+    solids = shape.Solids()
+    return (bool(solids) and all(BRep_Tool.IsClosed_s(sh.wrapped) for sh in shape.Shells())
+            and sum(len(s.Faces()) for s in solids) == len(shape.Faces()))
 
 
 def scaled_about_centre(shape, k, turn=0.0):
@@ -142,6 +150,39 @@ def repaired(shape):
     return shape
 
 
+def _inner_points(tool, n=12):
+    """a few points well inside a cutting tool (used to see whether a boolean really removed it)"""
+    from OCP.BRepClass3d import BRepClass3d_SolidClassifier
+    from OCP.TopAbs import TopAbs_IN
+    bb = tool.BoundingBox()
+    lo = np.array([bb.xmin, bb.ymin, bb.zmin]); hi = np.array([bb.xmax, bb.ymax, bb.zmax])
+    rng = np.random.default_rng(0); out = []
+    classifiers = [BRepClass3d_SolidClassifier(s.wrapped) for s in tool.Solids()]
+    for p in lo + (hi - lo) * rng.random((600, 3)):
+        q = gp_Pnt(*[float(v) for v in p])
+        for cl in classifiers:
+            cl.Perform(q, 1e-3)
+            if cl.State() == TopAbs_IN:
+                out.append(q); break
+        if len(out) >= n:
+            break
+    return out
+
+
+def _still_solid_at(shape, points):
+    from OCP.BRepClass3d import BRepClass3d_SolidClassifier
+    from OCP.TopAbs import TopAbs_IN
+    if not points:
+        return False
+    classifiers = [BRepClass3d_SolidClassifier(s.wrapped) for s in shape.Solids()]
+    for q in points:
+        for cl in classifiers:
+            cl.Perform(q, 1e-3)
+            if cl.State() == TopAbs_IN:
+                return True
+    return False
+
+
 def cut_all(shape, tools, label=""):
     """Boolean difference that must come out *valid*.
 
@@ -151,13 +192,17 @@ def cut_all(shape, tools, label=""):
     if not tools:
         return shape
     v0 = volume(shape)
+    was_valid = is_valid(shape)                  # an input OCC already dislikes cannot be held to the check
+
+    probe_points = [p for t in tools for p in _inner_points(t)]
 
     def good(r, lim):
-        return r is not None and -5.0 < v0 - volume(r) <= lim * 1.02 + 5.0 and is_valid(r)
+        return (r is not None and -5.0 < v0 - volume(r) <= lim * 1.02 + 5.0 and (not was_valid or is_valid(r))
+                and not _still_solid_at(r, probe_points))       # OCC sometimes "succeeds" without cutting
 
     def attempt(*t, **kw):
         try:
-            return repaired(shape.cut(*t, **kw))
+            return repaired(shape.copy().cut(*[x.copy() for x in t], **kw))   # OCC edits boolean inputs
         except ValueError:                      # OCC returned a null shape
             return None
 
@@ -184,7 +229,7 @@ def fuse_valid(shape, add_, label=""):
     for k, dv, turn in ((1.0, (0, 0, 0), 0), (1.0, (0.03, 0.02, 0.01), 0), (1.0, (0, 0, 0), 37), (1.004, (0, 0, 0), 71),
                         (0.996, (-0.03, 0.02, -0.02), 13), (1.012, (0, 0, 0), 0), (1.03, (0.05, 0, 0.05), 53), (0.97, (0, 0.04, 0), 29)):
         try:
-            r = repaired(shape.fuse(scaled_about_centre(add_, k, turn).translate(V(*dv))))
+            r = repaired(shape.copy().fuse(scaled_about_centre(add_, k, turn).translate(V(*dv))))
         except ValueError:
             continue
         if is_valid(r) and v0 - 5.0 <= volume(r) <= v0 + volume(add_) * 1.1 + 5.0:

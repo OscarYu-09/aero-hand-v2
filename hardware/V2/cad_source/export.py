@@ -72,9 +72,9 @@ if __name__ == "__main__":
     notes = {
         "bearing_683ZZ": "3 x 7 x 3 mm ball bearing, used as a free-running cord pulley (joints and palm idlers)",
         "insert_M3": "M3 heat-set insert, OD 4.6 x 4 mm (hole modelled 4.0 x 4.5)",
-        "insert_M4_shell": "M4 heat-set insert, OD 5.6 x 6 mm (front shell)",
-        "insert_M4_chassis": "M4 heat-set insert, OD 5.6 x 6 mm (finger plate / thumb sled)",
-        "insert_M4": "M4 heat-set insert, OD 5.6 x 6 mm (servo tabs)",
+        "insert_M4_shell": "M4 heat-set insert x 6 mm for a 5.2 mm hole (knurl OD about 5.6) (front shell)",
+        "insert_M4_chassis": "M4 heat-set insert x 6 mm for a 5.2 mm hole (knurl OD about 5.6) (finger plate / thumb sled)",
+        "insert_M4": "M4 heat-set insert x 6 mm for a 5.2 mm hole (knurl OD about 5.6) (servo tabs)",
         "screw_M4x10": "M4 x 10 socket head (servo mounting tabs)",
         "screw_M3x8": "M3 x 8 socket head (spools and abduction lever to the 25T spline)",
         "screw_M4x20_shell": "M4 x 20 socket head (dorsal shell to palmar shell)",

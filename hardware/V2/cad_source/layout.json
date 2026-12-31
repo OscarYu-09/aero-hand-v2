@@ -1,6 +1,6 @@
 {
   "_doc": "Servo poses [x, y, z] of the case TOP face at the output-shaft axis, plus yaw (deg). Found by layout_search (simulated annealing) and rounded.",
-  "index":  [27.0, -12.0, -72.0],
+  "index":  [29.0, -12.0, -72.0],
   "middle": [-1.0, -12.0, -90.0],
   "ring":   [-26.0, -12.0, -68.0],
   "pinky":  [-51.0, -12.0, -90.0],

@@ -20,6 +20,7 @@ from kin import AXES, FINGER_LINKS
 OUT = os.path.join(HERE, "..", "print")
 PRINTERS = {"P1S": (256, 256, 256), "A1mini": (180, 180, 180)}
 MARGIN, GAP = 4.0, 4.0
+EXCLUDE = {256: (18.0, 28.0)}           # P1S / X1: front-left area reserved for the filament cutter
 
 SLICER_INI = dict(
     nozzle_diameter=0.4, filament_diameter=1.75, layer_height=0.2, first_layer_height=0.2,
@@ -167,6 +168,9 @@ def pack(items, bed):
         for plate in plates + [None]:
             if plate is None:
                 plate = dict(free=[(0, 0, W + GAP, H + GAP)], items=[]); plates.append(plate)
+                if bed[0] in EXCLUDE:
+                    ex, ey = EXCLUDE[bed[0]]
+                    split(plate, 0, 0, ex - MARGIN + GAP, ey - MARGIN + GAP)
             opts = []
             for turn, (w, h) in enumerate(((sx, sy), (sy, sx))):
                 r = place(plate, w, h)

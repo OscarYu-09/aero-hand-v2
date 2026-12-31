@@ -13,7 +13,7 @@ from common import *
 from servos import *
 from envelope import loft
 from ds3215 import servo, spool, spline_profile, box as lbox, cyl as lcyl
-from kin import AXES, LINK_NAMES, ABD_MIN, ABD_MAX, rot
+from kin import AXES, LINK_NAMES, ABD_MAX, ABD_SWEEP_MIN as ABD_MIN, rot
 
 T0 = time.time()
 def log(*a):
@@ -277,7 +277,8 @@ for f, k in FINGER_TENDON.items():
     z_top = -24.0 if f != "pinky" else -43.5
     z_bend = -33.0 if f != "pinky" else -53.0
     y_t = -11.5 if f != "pinky" else -13.5
-    x_f = float(e[0]); P0 = np.array([x_f, y_t, z_top]); P1t = np.array([x_f, y_t, z_bend])
+    y_b = {"index": -13.5, "middle": -12.5, "ring": -13.8, "pinky": -13.5}[f]   # >= 1.5 mm past servos and spools
+    x_f = float(e[0]); P0 = np.array([x_f, y_t, z_top]); P1t = np.array([x_f, y_b, z_bend])
     Sx, Sy, Sz = layout()[f]
     r = SPOOL[f][0]; yg = Sy - GROOVE_ABOVE_CASE
     c2 = np.array([Sx, Sz]); p2 = np.array([x_f, z_bend])
@@ -288,8 +289,8 @@ for f, k in FINGER_TENDON.items():
         aa = ang - sgn * t
         path.append(np.array([Sx + r * np.cos(aa), yg, Sz + r * np.sin(aa)]))
     TENDONS[f] = path
-    IDLERS.append((f, np.array([x_f, y_t - 3.75, z_bend]), np.array([1.0, 0, 0])))
-    log("  %s entry x=%.1f, run angle %.1f deg" % (f, x_f, np.degrees(np.arctan2(np.hypot(q[0]-x_f, yg-y_t), z_bend - q[1]))))
+    IDLERS.append((f, np.array([x_f, y_b - 3.75, z_bend]), np.array([1.0, 0, 0])))
+    log("  %s entry x=%.1f, run angle %.1f deg" % (f, x_f, np.degrees(np.arctan2(np.hypot(q[0]-x_f, yg-y_b), z_bend - q[1]))))
 
 def horizontal_wrap(name, entry):
     Sx, Sy, Sz = layout()[name]; r = SPOOL[name][0]; zg = Sz + GROOVE_ABOVE_CASE
@@ -308,7 +309,7 @@ entry = np.array([24.0, -21.75, -113.4])
 TENDONS["flex"] = horizontal_wrap("flex", entry) + [entry]
 # thumb pull: spool -> palm idler -> upstream idler on the A2 axis
 entry = np.array([30.5, -21.75, -130.6])
-G1 = np.array([12.0, -10.0, layout()["pull"][2] + GROOVE_ABOVE_CASE])
+G1 = np.array([8.5, -18.5, layout()["pull"][2] + GROOVE_ABOVE_CASE - 1.0])
 TENDONS["pull"] = horizontal_wrap("pull", G1) + [G1, entry]
 d1 = G1 - TENDONS["pull"][-3]; d2 = entry - G1
 d1 /= np.linalg.norm(d1); d2 /= np.linalg.norm(d2)
@@ -553,7 +554,7 @@ def tab_inserts(n, depth=8.0, d=5.6):
     return [place(lcyl(d/2, zt - depth, zt + 0.1, dx, yc + dy), n)
             for dx in (-HOLE_DW/2, HOLE_DW/2) for dy in (-HOLE_DX/2, HOLE_DX/2)]
 
-def insert_body(p, axis, name, link=0, od=5.6, length=6.0):
+def insert_body(p, axis, name, link=0, od=5.2, length=6.0):      # od = printed hole for a 5.6 mm knurl
     p = np.array(p, float); a = np.array(axis, float)
     ring = cyl_between(p, p + a * length, od/2).cut(cyl_between(p - a, p + a * (length + 1), 2.0))
     add(name, ring, link, "hardware")
@@ -682,24 +683,27 @@ for x, z, _ in FP_PILLARS:
 for x, z, _ in SL_PILLARS:
     adds.append(boss_y(x, z, WEB_Y[1], 48.0, 5.2))
 for b in adds:
-    rear = fuse_valid(rear, b, "rear boss")
-rear = cut_all(rear, [CLEAR[n] for n in SERVOS] + SWEEP)
+    rear = fuse_valid(rear, cut_all(b, CHASSIS, "rear boss trim"), "rear boss")
+log("  rear with bosses: valid", is_valid(rear), round(volume(rear)))
+rear = cut_all(rear, [CLEAR[n] for n in SERVOS] + SWEEP, "rear2")
+log("  rear after boss keep-outs: valid", is_valid(rear), round(volume(rear)))
 # screw holes: counterbore from the back of the hand
 def back_screw(x, z, head_y, tip_y, name):
     add(name, cyl_between((x, head_y, z), (x, head_y + 4.0, z), 3.5).fuse(cyl_between((x, tip_y, z), (x, head_y, z), 2.0)), 0, "fastener")
 for x, z, span in SHELL_SCREWS:
-    rear = rear.cut(cyl_between((x, PARTING_Y - 1, z), (x, 48, z), 2.25)).cut(cyl_between((x, 10.0, z), (x, 48, z), 4.0))
+    rear = cut_all(rear, [cyl_between((x, PARTING_Y - 1, z), (x, 48, z), 2.25), cyl_between((x, 10.0, z), (x, 48, z), 4.0)], "shell screw")
     back_screw(x, z, 10.0, -10.0, "screw_M4x20_shell")
     insert_body((x, PARTING_Y, z), (0, -1, 0), "insert_M4_shell")
 for pillars, yb, nm, head in ((FP_PILLARS, PLATE_Y[1], "screw_M4x12_fingerplate", 15.0), (SL_PILLARS, WEB_Y[1], "screw_M4x10_sled", 34.0)):
     for x, z, span in pillars:
         hy = min(head, span[1] - 1.0) if nm.endswith("sled") else head
-        rear = rear.cut(cyl_between((x, yb - 1, z), (x, 48, z), 2.25)).cut(cyl_between((x, hy, z), (x, 48, z), 4.0))
+        rear = cut_all(rear, [cyl_between((x, yb - 1, z), (x, 48, z), 2.25), cyl_between((x, hy, z), (x, 48, z), 4.0)], "chassis screw")
         back_screw(x, z, hy, yb - 6.0, nm)
         insert_body((x, yb, z), (0, -1, 0), "insert_M4_chassis")
 
 LATE = [p["shape"] for p in PARTS if p["link"] == 0 and p["name"].startswith(("insert_M4_", "screw_M4x"))]
-rear = cut_all(rear, seated + CHASSIS + LATE, "rear3")
+rear = cut_all(rear, LATE, "rear3")
+log("  rear after screws: valid", is_valid(rear), round(volume(rear)))
 rs = main_solids(rear, 400)
 log("  rear solids", [round(volume(s)) for s in rs])
 for s in rs:
@@ -721,7 +725,7 @@ for b in adds:
 log("  front with bosses: valid", is_valid(front), round(volume(front)))
 front = cut_all(front, [CLEAR[n] for n in SERVOS] + SWEEP + list(TUNNELS.values()) + idler_voids, "front2")
 for x, z, _ in SHELL_SCREWS:
-    front = front.cut(cyl_between((x, PARTING_Y + 1, z), (x, PARTING_Y - 8.0, z), 2.8)).cut(cyl_between((x, PARTING_Y - 8.0, z), (x, PARTING_Y - 11, z), 2.2))
+    front = cut_all(front, [cyl_between((x, PARTING_Y + 1, z), (x, PARTING_Y - 8.0, z), 2.8), cyl_between((x, PARTING_Y - 8.0, z), (x, PARTING_Y - 11, z), 2.2)], "front screw")
 front = cut_all(front, seated + CHASSIS + LATE + rs, "front3")
 fs = main_solids(front, 400)
 log("  front solids", [round(volume(s)) for s in fs])
@@ -742,4 +746,5 @@ meta = dict(abd=dict(S=S_abd.tolist(), P1=P1.tolist()), tendons={k: [list(map(fl
             screws=dict(shell=[(x, z) for x, z, _ in SHELL_SCREWS], finger_plate=[(x, z) for x, z, _ in FP_PILLARS], sled=[(x, z) for x, z, _ in SL_PILLARS]))
 fdm.save(os.path.join(CACHE, "pre_fdm"), PARTS, meta)
 log("saved pre-FDM state,", len(PARTS), "parts")
-fdm.run_stage(log)
+if not os.environ.get("V2_SKIP_FDM"):
+    fdm.run_stage(log)
