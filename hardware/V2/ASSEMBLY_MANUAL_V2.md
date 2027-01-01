@@ -175,9 +175,13 @@ For each of IDs 1–6, with the hand unpowered and the joint fully open:
    toward "closed" until the fingertip just starts to move and store that angle as zero.
 4. Do **not** pre-load: a taut-at-rest cord makes the servo hold against the spring continuously and
    overheat.
-5. Software limits: finger MCP / PIP / DIP ≤ 88° (middle and ring MCP ≤ 85°, DIP ≤ 75° when the tip
+5. Software limits: finger MCP / PIP / DIP ≤ 88° for index and pinky and ≤ 87° for middle and ring
+   with one finger moving (in a full fist keep middle and ring at MCP ≤ 85°, DIP ≤ 75° when the tip
    would reach the palm pad); thumb abduction **URDF 10°–100°** (−45°…+45° from the model pose). Do
-   not command abduction below URDF 10°: the thumb metacarpal reaches the flex servo there.
+   not command abduction below URDF 10°: the thumb metacarpal reaches the flex servo there. Thumb CMC
+   flex ≤ 37° at abduction 10°, and the thumb MCP / IP limit falls to 42° when abduction and flex are
+   both high (table in `GESTURES_V2.md` §3). Also keep the `thumb_pull` command within the servo
+   travel: the full thumb range needs about 275°, more than the 270° of the servo.
 
 ## 11. Final checks
 

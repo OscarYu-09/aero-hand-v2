@@ -1,0 +1,323 @@
+{
+ "index": {
+  "curl": {
+   "max": 88,
+   "limited_by": [
+    [
+     "index_medial",
+     "index_proximal_pad",
+     0.397
+    ],
+    [
+     "index_medial",
+     "index_proximal",
+     0.007
+    ],
+    [
+     "index_proximal",
+     "index_finger_base",
+     1.053
+    ]
+   ],
+   "intermediate_overlaps": 0
+  },
+  "mcp_only": {
+   "max": 88,
+   "limited_by": [
+    [
+     "index_proximal",
+     "index_finger_base",
+     1.053
+    ]
+   ]
+  },
+  "pip_dip_only": {
+   "max": 89,
+   "limited_by": [
+    [
+     "index_medial",
+     "index_proximal_pad",
+     0.397
+    ],
+    [
+     "index_medial",
+     "index_proximal",
+     0.007
+    ]
+   ]
+  },
+  "servo_deg_at_max": 253.5
+ },
+ "middle": {
+  "curl": {
+   "max": 87,
+   "limited_by": [
+    [
+     "middle_proximal",
+     "middle_finger_base",
+     1.042
+    ],
+    [
+     "middle_distal",
+     "palm_pad",
+     53.356
+    ],
+    [
+     "middle_distal_pad",
+     "palm_pad",
+     0.131
+    ]
+   ],
+   "intermediate_overlaps": 0
+  },
+  "mcp_only": {
+   "max": 88,
+   "limited_by": [
+    [
+     "middle_proximal",
+     "middle_finger_base",
+     1.042
+    ]
+   ]
+  },
+  "pip_dip_only": {
+   "max": 90,
+   "limited_by": null
+  },
+  "servo_deg_at_max": 250.7
+ },
+ "ring": {
+  "curl": {
+   "max": 87,
+   "limited_by": [
+    [
+     "ring_proximal_pad",
+     "ring_medial",
+     0.397
+    ],
+    [
+     "ring_finger_base",
+     "ring_proximal",
+     1.137
+    ],
+    [
+     "ring_distal",
+     "palm_pad",
+     27.076
+    ]
+   ],
+   "intermediate_overlaps": 0
+  },
+  "mcp_only": {
+   "max": 88,
+   "limited_by": [
+    [
+     "ring_finger_base",
+     "ring_proximal",
+     1.137
+    ]
+   ]
+  },
+  "pip_dip_only": {
+   "max": 89,
+   "limited_by": [
+    [
+     "ring_proximal_pad",
+     "ring_medial",
+     0.397
+    ],
+    [
+     "ring_medial",
+     "ring_proximal",
+     0.007
+    ]
+   ]
+  },
+  "servo_deg_at_max": 250.7
+ },
+ "pinky": {
+  "curl": {
+   "max": 88,
+   "limited_by": [
+    [
+     "pinky_proximal",
+     "pinky_finger_base",
+     1.011
+    ],
+    [
+     "pinky_distal",
+     "palm_pad",
+     0.507
+    ]
+   ],
+   "intermediate_overlaps": 0
+  },
+  "mcp_only": {
+   "max": 88,
+   "limited_by": [
+    [
+     "pinky_proximal",
+     "pinky_finger_base",
+     1.011
+    ]
+   ]
+  },
+  "pip_dip_only": {
+   "max": 90,
+   "limited_by": null
+  },
+  "servo_deg_at_max": 253.5
+ },
+ "thumb": {
+  "abd": {
+   "10": [],
+   "40": [],
+   "70": [],
+   "100": []
+  },
+  "flex": [
+   {
+    "abd": 10,
+    "max": 37,
+    "limited_by": [
+     [
+      "thumb_metacarpal",
+      "palm_front_shell",
+      0.151
+     ]
+    ]
+   },
+   {
+    "abd": 40,
+    "max": 55,
+    "limited_by": []
+   },
+   {
+    "abd": 70,
+    "max": 55,
+    "limited_by": []
+   },
+   {
+    "abd": 100,
+    "max": 55,
+    "limited_by": []
+   }
+  ],
+  "mcp_ip": [
+   {
+    "abd": 10,
+    "flex": 0,
+    "max": 90,
+    "limited_by": []
+   },
+   {
+    "abd": 10,
+    "flex": 18,
+    "max": 77,
+    "limited_by": [
+     [
+      "thumb_distal_pad",
+      "palm_pad",
+      0.143
+     ]
+    ]
+   },
+   {
+    "abd": 10,
+    "flex": 37,
+    "max": 65,
+    "limited_by": [
+     [
+      "thumb_distal_pad",
+      "palm_pad",
+      4.818
+     ]
+    ]
+   },
+   {
+    "abd": 40,
+    "flex": 0,
+    "max": 90,
+    "limited_by": []
+   },
+   {
+    "abd": 40,
+    "flex": 28,
+    "max": 80,
+    "limited_by": [
+     [
+      "thumb_distal",
+      "palm_pad",
+      6.867
+     ]
+    ]
+   },
+   {
+    "abd": 40,
+    "flex": 55,
+    "max": 71,
+    "limited_by": [
+     [
+      "thumb_distal",
+      "spool_middle",
+      0.006
+     ]
+    ]
+   },
+   {
+    "abd": 70,
+    "flex": 0,
+    "max": 90,
+    "limited_by": []
+   },
+   {
+    "abd": 70,
+    "flex": 28,
+    "max": 90,
+    "limited_by": []
+   },
+   {
+    "abd": 70,
+    "flex": 55,
+    "max": 50,
+    "limited_by": [
+     [
+      "thumb_distal_pad",
+      "palm_pad",
+      25.56
+     ]
+    ]
+   },
+   {
+    "abd": 100,
+    "flex": 0,
+    "max": 90,
+    "limited_by": []
+   },
+   {
+    "abd": 100,
+    "flex": 28,
+    "max": 75,
+    "limited_by": [
+     [
+      "thumb_distal_pad",
+      "palm_pad",
+      1.209
+     ]
+    ]
+   },
+   {
+    "abd": 100,
+    "flex": 55,
+    "max": 42,
+    "limited_by": [
+     [
+      "thumb_distal_pad",
+      "palm_pad",
+      36.47
+     ]
+    ]
+   }
+  ]
+ }
+}

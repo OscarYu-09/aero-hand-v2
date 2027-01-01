@@ -1,0 +1,1240 @@
+{
+ "full_extension": {
+  "pose": {
+   "thumb": [
+    10.0,
+    0.0,
+    0.0
+   ],
+   "index": [
+    0.0,
+    0.0
+   ],
+   "middle": [
+    0.0,
+    0.0
+   ],
+   "ring": [
+    0.0,
+    0.0
+   ],
+   "pinky": [
+    0.0,
+    0.0
+   ]
+  },
+  "object": null,
+  "x": null,
+  "score": 0.0,
+  "info": {
+   "title": "Full hand extension",
+   "ahap": "-",
+   "feix": "not a grasp (reference pose)",
+   "object": "none",
+   "thumb_position": "-"
+  },
+  "servo_deg": {
+   "thumb_abd": 10.0,
+   "thumb_flex": 3.1,
+   "thumb_pull": 3.0,
+   "index": 0.0,
+   "middle": 0.0,
+   "ring": 0.0,
+   "pinky": 0.0
+  },
+  "checks": [
+   {
+    "rule": "every phalanx lies in the palm plane (within 5 deg)",
+    "measured": "largest 2.4 deg (pinky)",
+    "ok": true
+   }
+  ],
+  "object_penetration_mm": 0.0,
+  "solid_overlaps": [],
+  "rules_met": [
+   1,
+   1
+  ],
+  "sdk_joint_positions": [
+   10.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "platform": {
+  "pose": {
+   "thumb": [
+    10.0,
+    0.0,
+    0.0
+   ],
+   "index": [
+    0.0,
+    0.0
+   ],
+   "middle": [
+    0.0,
+    0.0
+   ],
+   "ring": [
+    0.0,
+    0.0
+   ],
+   "pinky": [
+    0.0,
+    0.0
+   ]
+  },
+  "object": {
+   "type": "cylinder",
+   "centre": [
+    -10.0,
+    -54.51865500272972,
+    -40.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "radius": 129.0,
+   "length": 24.0
+  },
+  "x": null,
+  "score": 0.0,
+  "info": {
+   "title": "Platform posture",
+   "ahap": "P",
+   "feix": "not a grasp (non-prehensile, excluded by Feix)",
+   "object": "plate, dia 258 x 24 (T18)",
+   "thumb_position": "-"
+  },
+  "servo_deg": {
+   "thumb_abd": 10.0,
+   "thumb_flex": 3.1,
+   "thumb_pull": 3.0,
+   "index": 0.0,
+   "middle": 0.0,
+   "ring": 0.0,
+   "pinky": 0.0
+  },
+  "checks": [
+   {
+    "rule": "object contacts the palm",
+    "measured": "gap 0.0 mm",
+    "ok": true
+   },
+   {
+    "rule": "angle between every phalanx and the palm < 30 deg",
+    "measured": "largest 2.4 deg (pinky)",
+    "ok": true
+   }
+  ],
+  "object_penetration_mm": 0.03,
+  "solid_overlaps": [],
+  "rules_met": [
+   2,
+   2
+  ],
+  "sdk_joint_positions": [
+   10.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "cylindrical": {
+  "pose": {
+   "thumb": [
+    81.8,
+    19.5,
+    27.0
+   ],
+   "index": [
+    23.0,
+    27.0
+   ],
+   "middle": [
+    29.0,
+    33.0
+   ],
+   "ring": [
+    35.5,
+    38.0
+   ],
+   "pinky": [
+    34.0,
+    38.0
+   ]
+  },
+  "object": {
+   "type": "cylinder",
+   "centre": [
+    14.296628254285402,
+    -85.225692481589,
+    5.119572530464687
+   ],
+   "axis": [
+    0.8939190302566216,
+    -0.15890778643235942,
+    0.4191146415436104
+   ],
+   "radius": 51.0,
+   "length": 139.0
+  },
+  "object_label": "Master Chef can, dia 102 x 139 (T14)",
+  "x": [
+   14.296628254285402,
+   -85.225692481589,
+   5.119572530464687,
+   25.11956913616335,
+   -9.143505935326091,
+   81.78374300181812,
+   19.505994842787047
+  ],
+  "score": 2.95,
+  "info": {
+   "title": "Cylindrical grip",
+   "ahap": "CG",
+   "feix": "#1 Large Diameter: power, palm opposition, VF2 = 2-5",
+   "object": "Master Chef can, dia 102 x 139 (T14)",
+   "thumb_position": "abducted"
+  },
+  "servo_deg": {
+   "thumb_abd": 81.8,
+   "thumb_flex": 56.0,
+   "thumb_pull": 89.8,
+   "index": 72.8,
+   "middle": 90.1,
+   "ring": 106.4,
+   "pinky": 104.5
+  },
+  "checks": [
+   {
+    "rule": "thumb main axis vs object axis > 60 deg",
+    "measured": "86 deg",
+    "ok": true
+   },
+   {
+    "rule": "palmar side of the thumb contacts",
+    "measured": "dist phalanx gap 0.0 mm",
+    "ok": true
+   },
+   {
+    "rule": "all phalanges of at least 3 long fingers contact",
+    "measured": "index 1/3 (d); middle 1/3 (d); ring 2/3 (pd); pinky 3/3 (pmd)",
+    "ok": false
+   },
+   {
+    "rule": "palm contacts",
+    "measured": "gap 0.2 mm",
+    "ok": true
+   }
+  ],
+  "object_penetration_mm": 0.4,
+  "solid_overlaps": [],
+  "rules_met": [
+   3,
+   4
+  ],
+  "sdk_joint_positions": [
+   81.8,
+   19.5,
+   27.0,
+   27.0,
+   23.0,
+   27.0,
+   27.0,
+   29.0,
+   33.0,
+   33.0,
+   35.5,
+   38.0,
+   38.0,
+   34.0,
+   38.0,
+   38.0
+  ]
+ },
+ "spherical": {
+  "pose": {
+   "thumb": [
+    56.9,
+    20.4,
+    30.0
+   ],
+   "index": [
+    37.0,
+    40.0
+   ],
+   "middle": [
+    30.0,
+    32.0
+   ],
+   "ring": [
+    24.0,
+    36.0
+   ],
+   "pinky": [
+    25.5,
+    29.0
+   ]
+  },
+  "object": {
+   "type": "sphere",
+   "centre": [
+    -24.22428823136377,
+    -92.60401569407323,
+    -10.052664773181178
+   ],
+   "radius": 70.0
+  },
+  "object_label": "mini soccer ball, dia 140 assumed (T20)",
+  "x": [
+   -24.22428823136377,
+   -92.60401569407323,
+   -10.052664773181178,
+   56.90941798611781,
+   20.42892213771068
+  ],
+  "score": 4.85,
+  "info": {
+   "title": "Spherical grip",
+   "ahap": "SG",
+   "feix": "#11 Power Sphere: power, palm opposition, VF2 = 2-5",
+   "object": "mini soccer ball, dia 140 assumed (T20)",
+   "thumb_position": "abducted"
+  },
+  "servo_deg": {
+   "thumb_abd": 56.9,
+   "thumb_flex": 49.6,
+   "thumb_pull": 89.9,
+   "index": 111.5,
+   "middle": 89.7,
+   "ring": 88.7,
+   "pinky": 79.2
+  },
+  "checks": [
+   {
+    "rule": "palmar side of the thumb contacts",
+    "measured": "dist phalanx gap 0.2 mm",
+    "ok": true
+   },
+   {
+    "rule": "all phalanges of at least 3 long fingers contact",
+    "measured": "index 1/3 (d); middle 2/3 (pd); ring 2/3 (pd); pinky 3/3 (pmd)",
+    "ok": false
+   },
+   {
+    "rule": "palm contacts",
+    "measured": "gap 1.1 mm",
+    "ok": true
+   }
+  ],
+  "object_penetration_mm": 0.59,
+  "solid_overlaps": [],
+  "rules_met": [
+   2,
+   3
+  ],
+  "sdk_joint_positions": [
+   56.9,
+   20.4,
+   30.0,
+   30.0,
+   37.0,
+   40.0,
+   40.0,
+   30.0,
+   32.0,
+   32.0,
+   24.0,
+   36.0,
+   36.0,
+   25.5,
+   29.0,
+   29.0
+  ]
+ },
+ "diagonal_volar": {
+  "pose": {
+   "thumb": [
+    40.0,
+    52.3,
+    1.0
+   ],
+   "index": [
+    79.0,
+    64.0
+   ],
+   "middle": [
+    72.0,
+    69.0
+   ],
+   "ring": [
+    75.0,
+    74.0
+   ],
+   "pinky": [
+    80.0,
+    75.0
+   ]
+  },
+  "object": {
+   "type": "cylinder",
+   "centre": [
+    22.418057957269674,
+    -52.601967257741336,
+    -27.561348374853985
+   ],
+   "axis": [
+    0.9042654748767539,
+    -0.1038649374471708,
+    0.4141449332238825
+   ],
+   "radius": 11.5,
+   "length": 198.0
+  },
+  "x": [
+   22.418057957269674,
+   -52.601967257741336,
+   -27.561348374853985,
+   24.607326467046718,
+   -5.961774698725899,
+   40.013658075556435,
+   52.316998164676164
+  ],
+  "score": 6.43,
+  "info": {
+   "title": "Diagonal volar grip",
+   "ahap": "DVG",
+   "feix": "#4 Adducted Thumb (closest class, mapping made here)",
+   "object": "Phillips screwdriver, dia 23 (T06)",
+   "thumb_position": "adducted"
+  },
+  "servo_deg": {
+   "thumb_abd": 40.0,
+   "thumb_flex": 94.2,
+   "thumb_pull": -1.1,
+   "index": 203.1,
+   "middle": 202.6,
+   "ring": 214.5,
+   "pinky": 222.3
+  },
+  "checks": [
+   {
+    "rule": "thumb-phalanx plane vs object symmetry plane < 30 deg",
+    "measured": "22 deg",
+    "ok": true
+   },
+   {
+    "rule": "palmar side of the thumb contacts",
+    "measured": "dist phalanx gap 0.0 mm",
+    "ok": true
+   },
+   {
+    "rule": "palm contacts",
+    "measured": "gap 0.0 mm",
+    "ok": true
+   },
+   {
+    "rule": "at least 3 long fingers contact",
+    "measured": "4 fingers (index, middle, ring, pinky)",
+    "ok": true
+   }
+  ],
+  "object_penetration_mm": 0.53,
+  "solid_overlaps": [],
+  "rules_met": [
+   4,
+   4
+  ],
+  "sdk_joint_positions": [
+   40.0,
+   52.3,
+   1.0,
+   1.0,
+   79.0,
+   64.0,
+   64.0,
+   72.0,
+   69.0,
+   69.0,
+   75.0,
+   74.0,
+   74.0,
+   80.0,
+   75.0,
+   75.0
+  ]
+ },
+ "hook": {
+  "pose": {
+   "thumb": [
+    10.0,
+    0.0,
+    0.0
+   ],
+   "index": [
+    1.0,
+    87.0
+   ],
+   "middle": [
+    4.0,
+    87.0
+   ],
+   "ring": [
+    2.0,
+    87.0
+   ],
+   "pinky": [
+    0.0,
+    41.0
+   ]
+  },
+  "object": {
+   "type": "cylinder",
+   "centre": [
+    -15.0,
+    -23.855062633993064,
+    39.77401407059269
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "radius": 3.2,
+   "length": 180.0
+  },
+  "x": [
+   -23.855062633993064,
+   39.77401407059269
+  ],
+  "score": -12.8,
+  "info": {
+   "title": "Hook grip",
+   "ahap": "H",
+   "feix": "#15 Fixed Hook: power, palm opposition, VF2 = 2-5",
+   "object": "rope, dia 6.4 (T19)",
+   "thumb_position": "adducted / out of the way"
+  },
+  "servo_deg": {
+   "thumb_abd": 10.0,
+   "thumb_flex": 3.1,
+   "thumb_pull": 3.0,
+   "index": 143.2,
+   "middle": 147.0,
+   "ring": 144.5,
+   "pinky": 66.9
+  },
+  "checks": [
+   {
+    "rule": "object contacts the palmar side of at least 3 long fingers",
+    "measured": "4 fingers (index, middle, ring, pinky)",
+    "ok": true
+   }
+  ],
+  "object_penetration_mm": 0.49,
+  "solid_overlaps": [],
+  "rules_met": [
+   1,
+   1
+  ],
+  "sdk_joint_positions": [
+   10.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   87.0,
+   87.0,
+   4.0,
+   87.0,
+   87.0,
+   2.0,
+   87.0,
+   87.0,
+   0.0,
+   41.0,
+   41.0
+  ]
+ },
+ "extension": {
+  "pose": {
+   "thumb": [
+    98.2,
+    18.2,
+    42.0
+   ],
+   "index": [
+    64.0,
+    88.0
+   ],
+   "middle": [
+    66.5,
+    87.0
+   ],
+   "ring": [
+    64.0,
+    87.0
+   ],
+   "pinky": [
+    49.0,
+    88.0
+   ]
+  },
+  "object": {
+   "type": "box",
+   "centre": [
+    -3.8305973633491917,
+    -124.88622757537868,
+    -1.0108910251181555
+   ],
+   "rotation": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5348076628148944,
+     -0.8449738243250321
+    ],
+    [
+     0.0,
+     0.8449738243250321,
+     0.5348076628148944
+    ]
+   ],
+   "half_extents": [
+    55.0,
+    17.5,
+    44.5
+   ]
+  },
+  "x": [
+   -3.8305973633491917,
+   -124.88622757537868,
+   -1.0108910251181555,
+   57.66913147954896,
+   98.19074085242221,
+   18.17058985648807
+  ],
+  "score": 0.11,
+  "info": {
+   "title": "Extension grip",
+   "ahap": "EG",
+   "feix": "#22 Parallel Extension: precision, pad opposition, VF2 = 2-5",
+   "object": "pudding box, 35 thick (T22)",
+   "thumb_position": "adducted"
+  },
+  "servo_deg": {
+   "thumb_abd": 98.2,
+   "thumb_flex": 59.1,
+   "thumb_pull": 134.6,
+   "index": 223.6,
+   "middle": 225.1,
+   "ring": 221.9,
+   "pinky": 204.8
+  },
+  "checks": [
+   {
+    "rule": "palmar side of the thumb contacts",
+    "measured": "dist phalanx gap 0.0 mm",
+    "ok": true
+   },
+   {
+    "rule": "distal and intermediate phalanges of at least 3 long fingers contact",
+    "measured": "3 fingers",
+    "ok": true
+   },
+   {
+    "rule": "distal phalanx axes vs object side < 30 deg",
+    "measured": "largest 12 deg",
+    "ok": true
+   },
+   {
+    "rule": "thumb and fingers on opposite large faces",
+    "measured": "thumb tip -19 mm from box mid-plane",
+    "ok": true
+   },
+   {
+    "rule": "per finger",
+    "measured": "index med 0.8 / dist 0.2 mm, 2 deg; middle med 2.9 / dist 2.6 mm, 3 deg; ring med 0.6 / dist 0.2 mm, 0 deg; pinky med 0.4 / dist 0.0 mm, 12 deg",
+    "ok": true,
+    "info": true
+   }
+  ],
+  "object_penetration_mm": 0.52,
+  "solid_overlaps": [],
+  "rules_met": [
+   4,
+   4
+  ],
+  "sdk_joint_positions": [
+   98.2,
+   18.2,
+   42.0,
+   42.0,
+   64.0,
+   88.0,
+   88.0,
+   66.5,
+   87.0,
+   87.0,
+   64.0,
+   87.0,
+   87.0,
+   49.0,
+   88.0,
+   88.0
+  ]
+ },
+ "tip_to_tip": {
+  "pose": {
+   "thumb": [
+    65.6,
+    52.7,
+    4.6
+   ],
+   "index": [
+    49.3,
+    49.3
+   ],
+   "middle": [
+    45.0,
+    45.0
+   ],
+   "ring": [
+    45.0,
+    45.0
+   ],
+   "pinky": [
+    45.0,
+    45.0
+   ]
+  },
+  "object": null,
+  "x": [
+   49.31072064862025,
+   65.63619351924609,
+   52.71304043878835,
+   4.553043988098828
+  ],
+  "score": 0.0,
+  "info": {
+   "title": "Tip-to-tip pinch",
+   "ahap": "- (not an AHAP type)",
+   "feix": "#24 Tip Pinch: precision, pad opposition, VF2 = 2",
+   "object": "none (tips meet)",
+   "thumb_position": "abducted"
+  },
+  "servo_deg": {
+   "thumb_abd": 65.6,
+   "thumb_flex": 102.8,
+   "thumb_pull": 16.0,
+   "index": 142.0,
+   "middle": 129.7,
+   "ring": 129.7,
+   "pinky": 129.7
+  },
+  "checks": [
+   {
+    "rule": "thumb tip meets index tip (Feix tip pinch)",
+    "measured": "gap 0.4 mm",
+    "ok": true
+   }
+  ],
+  "object_penetration_mm": 0.0,
+  "solid_overlaps": [],
+  "rules_met": [
+   1,
+   1
+  ],
+  "sdk_joint_positions": [
+   65.6,
+   52.7,
+   4.6,
+   4.6,
+   49.3,
+   49.3,
+   49.3,
+   45.0,
+   45.0,
+   45.0,
+   45.0,
+   45.0,
+   45.0,
+   45.0,
+   45.0,
+   45.0
+  ]
+ },
+ "pulp_pinch": {
+  "pose": {
+   "thumb": [
+    30.5,
+    53.6,
+    3.3
+   ],
+   "index": [
+    54.3,
+    54.3
+   ],
+   "middle": [
+    45.0,
+    45.0
+   ],
+   "ring": [
+    45.0,
+    45.0
+   ],
+   "pinky": [
+    45.0,
+    45.0
+   ]
+  },
+  "object": {
+   "type": "cylinder",
+   "centre": [
+    45.625570330210586,
+    -81.25471107667323,
+    4.590446101985519
+   ],
+   "axis": [
+    -0.3151123003635189,
+    0.3168257491504559,
+    -0.8946092347136061
+   ],
+   "radius": 5.25,
+   "length": 136.0
+  },
+  "x": [
+   54.34603074132716,
+   30.510481475916393,
+   53.56979943304786,
+   3.306987244006642,
+   65.61614351207358
+  ],
+  "score": 0.0,
+  "info": {
+   "title": "Pulp pinch",
+   "ahap": "PP",
+   "feix": "#9 Palmar Pinch: precision, pad opposition, VF2 = 2",
+   "object": "small marker, dia 10.5 (T08)",
+   "thumb_position": "abducted"
+  },
+  "servo_deg": {
+   "thumb_abd": 30.5,
+   "thumb_flex": 93.2,
+   "thumb_pull": 1.8,
+   "index": 156.5,
+   "middle": 129.7,
+   "ring": 129.7,
+   "pinky": 129.7
+  },
+  "checks": [
+   {
+    "rule": "palmar side of the thumb distal phalanx contacts",
+    "measured": "dist phalanx gap 0.0 mm",
+    "ok": true
+   },
+   {
+    "rule": "palmar side of one long-finger distal phalanx contacts",
+    "measured": "index, gap 0.0 mm",
+    "ok": true
+   },
+   {
+    "rule": "no other long finger touches",
+    "measured": "nearest 37 mm",
+    "ok": true
+   },
+   {
+    "rule": "no contact with the palm",
+    "measured": "nearest 24 mm",
+    "ok": true
+   }
+  ],
+  "object_penetration_mm": 0.45,
+  "solid_overlaps": [],
+  "rules_met": [
+   4,
+   4
+  ],
+  "sdk_joint_positions": [
+   30.5,
+   53.6,
+   3.3,
+   3.3,
+   54.3,
+   54.3,
+   54.3,
+   45.0,
+   45.0,
+   45.0,
+   45.0,
+   45.0,
+   45.0,
+   45.0,
+   45.0,
+   45.0
+  ]
+ },
+ "lateral_pinch": {
+  "pose": {
+   "thumb": [
+    42.5,
+    30.8,
+    29.6
+   ],
+   "index": [
+    60.6,
+    60.6
+   ],
+   "middle": [
+    75.0,
+    75.0
+   ],
+   "ring": [
+    75.0,
+    75.0
+   ],
+   "pinky": [
+    75.0,
+    75.0
+   ]
+  },
+  "object": {
+   "type": "box",
+   "centre": [
+    42.60263287901204,
+    -92.09967606254831,
+    1.642293698947407
+   ],
+   "rotation": [
+    [
+     -0.02680206962159829,
+     -0.9994304187790644,
+     0.020505781699387722
+    ],
+    [
+     0.47485369914773484,
+     0.005322055100158569,
+     0.8800486578225225
+    ],
+    [
+     -0.8796565315335932,
+     0.03332437169122356,
+     0.47444058930668404
+    ]
+   ],
+   "half_extents": [
+    21.5,
+    1.1,
+    11.5
+   ]
+  },
+  "x": [
+   60.56787185862622,
+   42.51411406070818,
+   30.766736578576868,
+   29.61181932207183,
+   61.65990478082349
+  ],
+  "score": 0.01,
+  "info": {
+   "title": "Lateral pinch",
+   "ahap": "LP",
+   "feix": "#16 Lateral: intermediate, side opposition, VF2 = 2",
+   "object": "key, 2.2 thick (T25)",
+   "thumb_position": "adducted"
+  },
+  "servo_deg": {
+   "thumb_abd": 42.5,
+   "thumb_flex": 61.4,
+   "thumb_pull": 81.4,
+   "index": 174.6,
+   "middle": 216.1,
+   "ring": 216.1,
+   "pinky": 216.1
+  },
+  "checks": [
+   {
+    "rule": "palmar side of the thumb distal phalanx contacts",
+    "measured": "dist phalanx gap 0.0 mm",
+    "ok": true
+   },
+   {
+    "rule": "radial side of the index finger contacts",
+    "measured": "gap 0.0 mm",
+    "ok": true
+   }
+  ],
+  "object_penetration_mm": 1.1,
+  "solid_overlaps": [],
+  "rules_met": [
+   2,
+   2
+  ],
+  "sdk_joint_positions": [
+   42.5,
+   30.8,
+   29.6,
+   29.6,
+   60.6,
+   60.6,
+   60.6,
+   75.0,
+   75.0,
+   75.0,
+   75.0,
+   75.0,
+   75.0,
+   75.0,
+   75.0,
+   75.0
+  ]
+ },
+ "tripod_pinch": {
+  "pose": {
+   "thumb": [
+    66.6,
+    23.1,
+    35.3
+   ],
+   "index": [
+    43.9,
+    43.9
+   ],
+   "middle": [
+    45.5,
+    45.5
+   ],
+   "ring": [
+    70.0,
+    70.0
+   ],
+   "pinky": [
+    70.0,
+    70.0
+   ]
+  },
+  "object": {
+   "type": "sphere",
+   "centre": [
+    18.736883229012378,
+    -93.44964270510435,
+    0.6195388220884013
+   ],
+   "radius": 21.35
+  },
+  "x": [
+   43.94980468223969,
+   45.48919206806408,
+   66.57848729549417,
+   23.117329727645114,
+   35.28309431286489,
+   18.736883229012378,
+   -93.44964270510435,
+   0.6195388220884013
+  ],
+  "score": 0.12,
+  "info": {
+   "title": "Tripod pinch",
+   "ahap": "TP",
+   "feix": "#14 Tripod: precision, pad opposition, VF2 = 2-3",
+   "object": "golf ball, dia 42.7 (T21)",
+   "thumb_position": "abducted"
+  },
+  "servo_deg": {
+   "thumb_abd": 66.6,
+   "thumb_flex": 56.9,
+   "thumb_pull": 106.0,
+   "index": 126.5,
+   "middle": 131.1,
+   "ring": 201.7,
+   "pinky": 201.7
+  },
+  "checks": [
+   {
+    "rule": "palmar side of the thumb distal phalanx contacts",
+    "measured": "dist phalanx gap 0.0 mm",
+    "ok": true
+   },
+   {
+    "rule": "palmar side of the index distal phalanx contacts",
+    "measured": "gap 0.0 mm",
+    "ok": true
+   },
+   {
+    "rule": "radial side of the middle finger contacts",
+    "measured": "gap 0.0 mm",
+    "ok": true
+   }
+  ],
+  "object_penetration_mm": 0.55,
+  "solid_overlaps": [],
+  "rules_met": [
+   3,
+   3
+  ],
+  "sdk_joint_positions": [
+   66.6,
+   23.1,
+   35.3,
+   35.3,
+   43.9,
+   43.9,
+   43.9,
+   45.5,
+   45.5,
+   45.5,
+   70.0,
+   70.0,
+   70.0,
+   70.0,
+   70.0,
+   70.0
+  ]
+ },
+ "index_pointing": {
+  "pose": {
+   "thumb": [
+    72.2,
+    22.0,
+    55.6
+   ],
+   "index": [
+    0.0,
+    0.0
+   ],
+   "middle": [
+    87.0,
+    87.0
+   ],
+   "ring": [
+    87.0,
+    87.0
+   ],
+   "pinky": [
+    88.0,
+    88.0
+   ]
+  },
+  "object": {
+   "type": "box",
+   "centre": [
+    46.55676805262991,
+    -4.331500036650955,
+    140.30753880398905
+   ],
+   "rotation": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "half_extents": [
+    25.0,
+    25.0,
+    3.9
+   ]
+  },
+  "x": [
+   72.24466998050869,
+   22.00175924881189,
+   56.125227042114886
+  ],
+  "score": 0.0,
+  "info": {
+   "title": "Index pointing",
+   "ahap": "IP",
+   "feix": "not a grasp (AHAP non-grasping posture)",
+   "object": "timer button (T09)",
+   "thumb_position": "-"
+  },
+  "servo_deg": {
+   "thumb_abd": 72.2,
+   "thumb_flex": 56.9,
+   "thumb_pull": 161.4,
+   "index": 0.0,
+   "middle": 250.7,
+   "ring": 250.7,
+   "pinky": 253.5
+  },
+  "checks": [
+   {
+    "rule": "palmar side or tip of the index distal phalanx contacts the object",
+    "measured": "gap 0.0 mm",
+    "ok": true
+   },
+   {
+    "rule": "no other finger touches the button (extra check, not an AHAP rule)",
+    "measured": "nearest 124 mm",
+    "ok": true
+   }
+  ],
+  "object_penetration_mm": 0.11,
+  "solid_overlaps": [],
+  "rules_met": [
+   2,
+   2
+  ],
+  "sdk_joint_positions": [
+   72.2,
+   22.0,
+   55.6,
+   55.6,
+   0.0,
+   0.0,
+   0.0,
+   87.0,
+   87.0,
+   87.0,
+   87.0,
+   87.0,
+   87.0,
+   88.0,
+   88.0,
+   88.0
+  ]
+ }
+}

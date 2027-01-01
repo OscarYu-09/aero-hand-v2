@@ -1,6 +1,6 @@
 # AERO-HAND V2 — CHECKPOINT
 
-> 最后更新：2026-12-31 (UTC)。**Loop 1–8 已全部执行完毕。** 成果是 CAD 级验证，**没有实物打印/装配，没有做 FEA**。
+> 最后更新：2027-01-01 (UTC)。**Loop 1–8 已全部执行完毕**，之后追加了 ROM 与手势构型研究（见下文）。 成果是 CAD 级验证，**没有实物打印/装配，没有做 FEA**。
 > 收到 `Continue` 时：先读本文件；如要改进，从 "已知限制" 表挑项目做，不要重做已完成部分。
 
 ## 链接
@@ -38,6 +38,7 @@ Onshape 里请看元素 `AERO_HAND_V2`（release 版导入的 assembly，297 ins
 | `renders/` | exploded、X-ray、tendon routing、open/fist、`V2_kinematics.gif` |
 | `stl_coupon/` | 试配件（先打印它） |
 | `cad_source/` | 参数化脚本，运行顺序见其中 `README.md` |
+| `GESTURES_V2.md`, `rom.json`, `gestures.json` | 单指 ROM 和 12 个手势构型（纯运动学，未上传 Onshape） |
 
 ## 验证结果
 | 检查 | 结果 |
@@ -73,6 +74,7 @@ clearance 检查**没有**覆盖 finger / thumb 指节在全行程中的 1.5 mm 
 | 11 | 指节内的 cord 孔按上游做法需要手钻 1.5 mm |
 | 12 | `683ZZ` 在本结构里是自由滑轮，没有 press-fit 座，所以 +0.20 mm 参数当前没有作用对象 |
 | 13 | M3 countersunk 建模长度 15 mm，实际买 M3×14 或 ×16 先试装；1 颗 M3 self-tap 没有 insert |
+| 14 | `thumb_pull` 舵机行程不足：完整 thumb 范围需要约 275°，DS3215 只有 270°。需软件限位或加大 `spool_pull` 半径（CAD 未改） |
 
 ## 关键设计决策
 1. **SCALE = 1.5**：上游 1 / 2 mm pin → 1.5 / 3 mm dowel；M2→M3、M3→M4；MR52ZZ → 683ZZ。更小时 3 个 thumb servo 高度放不下。

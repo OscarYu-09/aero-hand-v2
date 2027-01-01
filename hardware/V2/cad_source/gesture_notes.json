@@ -1,0 +1,94 @@
+{
+ "summary": [
+  "Single finger, all joints together: index and pinky 0–88, middle and ring 0–87.",
+  "Thumb: abduction 10–100, CMC flex 0–55 (only 0–37 at abd 10), MCP = IP up to 90 but as low as 42 when abduction and flex are both high.",
+  "One design problem found: the thumb pull servo needs about 275° of travel for the full thumb range (§3)."
+ ],
+ "sources": [
+  [
+   "Feix et al. 2016, [The GRASP Taxonomy of Human Grasp Types](https://www.eng.yale.edu/grablab/pubs/Feix_THMS2016.pdf)",
+   "class name and number, power / intermediate / precision, opposition type, virtual fingers, thumb position"
+  ],
+  [
+   "Llop-Harillo et al. 2019, [Anthropomorphic Hand Assessment Protocol](https://doi.org/10.1016/j.robot.2019.103259) (read from [KIT's open copy](https://publikationen.bibliothek.kit.edu/1000099552/47887013))",
+   "the contact and angle rules used here as pass / fail checks, and the objects"
+  ],
+  [
+   "Llop-Harillo et al. 2020, [Grasping ability and motion synergies in affordable tendon-driven prosthetic hands](https://doi.org/10.3389/fnbot.2020.00057)",
+   "which grasps such hands find hard and why; which fingers move together"
+  ],
+  [
+   "Andrés-Esperanza et al. 2022, [Effect of the thumb orientation and actuation](https://pmc.ncbi.nlm.nih.gov/articles/PMC9775784/)",
+   "thumb design criteria"
+  ],
+  [
+   "Calli et al. 2015, [YCB object set](https://arxiv.org/abs/1502.03143)",
+   "object dimensions"
+  ]
+ ],
+ "gestures": {
+  "full_extension": {
+   "definition": "Reference pose, not a grasp: every joint at its extended end. It is the zero of all angles and cords.",
+   "note": "Thumb at abd 10, which puts it in the plane of the palm."
+  },
+  "cylindrical": {
+   "definition": "AHAP (CG): the thumb's main axis is more than 60° from the object's main axis, and the object touches the palmar sides of the thumb, of all phalanges of at least three long fingers, and the palm. Feix #1 Large Diameter: power grasp, palm opposition, thumb abducted.",
+   "note": "Coffee can (dia 102). **One rule fails:** only the pinky touches with all three phalanges; the segments of index, middle and ring that miss are 1–5 mm from the can. The smaller chips can (dia 75) met no more rules, and a second, larger search around this pose did not change which segments touch. Soft pads might close gaps this small; that is not modelled."
+  },
+  "spherical": {
+   "definition": "AHAP (SG): the object touches the palmar sides of the thumb, of all phalanges of at least three long fingers, and the palm. Feix #11 Power Sphere: power grasp, palm opposition, thumb abducted.",
+   "note": "Mini soccer ball. **One rule fails:** only the pinky touches with all three phalanges; middle and ring touch with two, the index only with its distal one (gaps up to 12 mm). The softball (dia 96) met as many rules with worse contact and the apple (dia 75) fewer. A larger search around this pose did not change the result."
+  },
+  "pulp_pinch": {
+   "definition": "AHAP (PP): the object touches the palmar side of the thumb's distal phalanx and of one long finger's distal phalanx, and not the palm. Feix #9 Palmar Pinch: precision grasp, pad opposition.",
+   "note": "Marker (dia 10.5) held between the thumb and index pads. Middle, ring and pinky are parked at 45° to be out of the way; that value was chosen here, no source gives it."
+  },
+  "tripod_pinch": {
+   "definition": "AHAP (TP): the object is touched by the radial side of the middle finger and by the palmar sides of the distal phalanges of thumb and index. Feix #14 Tripod: precision grasp, pad opposition.",
+   "note": "Golf ball (dia 42.7). Ring and pinky are parked at 70° (chosen here)."
+  },
+  "lateral_pinch": {
+   "definition": "AHAP (LP): the object touches at least the palmar side of the thumb's distal phalanx and the radial side of the index. Feix #16 Lateral: intermediate grasp, side opposition, thumb adducted.",
+   "note": "Key modelled as a 43 × 23 × 2.2 plate. Middle, ring and pinky are parked at 75° (chosen here). The thumb abduction the search chose is a middle value, not a fully adducted thumb. The virtual key overlaps the modelled surfaces by about 1 mm, more than in the other grasps."
+  },
+  "hook": {
+   "definition": "AHAP (H): the object touches the palmar sides of at least three long fingers. Feix has #15 Fixed Hook, but excludes the gravity-dependent hook grip from the taxonomy.",
+   "note": "Rope (dia 6.4). MCP stays near 0° with PIP = DIP at 87°. With one tendon per finger this split forms only because the rope holds the proximal phalanges back; the hand cannot make this shape in empty air. The pinky wraps less: its MCP sits about 22 mm lower than the others, and the rope is straight."
+  },
+  "diagonal_volar": {
+   "definition": "AHAP (DVG): the plane of the thumb phalanges is within 30° of the object's symmetry plane, and the object touches the palmar sides of the thumb, the palm and at least three long fingers. Feix has no class with this name; #4 Adducted Thumb is the closest (a mapping made here).",
+   "note": "Screwdriver handle (dia 23) lying diagonally across the palm."
+  },
+  "extension": {
+   "definition": "AHAP (EG): the object touches the palmar sides of the distal and intermediate phalanges of at least three long fingers, and the thumb; the distal phalanx axes are within 30° of the object's side; for a box, thumb and fingers are on opposite large faces. Feix #22 Parallel Extension: precision grasp, pad opposition, thumb adducted.",
+   "note": "The AHAP rules are met, but the shape is **not the human one**. People keep PIP and DIP nearly straight here, with the thumb adducted; the pose found bends PIP = DIP to about 87° to lay the distal pads on the box, and abducts the thumb fully to reach the opposite face. Reference 3 names keeping the distal segments extended while the MCP flexes as the reason tendon-driven hands do badly at this grip."
+  },
+  "platform": {
+   "definition": "AHAP (P): the object touches the palm, and every phalanx is within 30° of the palm. It is non-prehensile, so it is not in Feix's taxonomy.",
+   "note": "Same joint angles as full extension. Plate (dia 258 × 24), shown with the palm up."
+  },
+  "index_pointing": {
+   "definition": "AHAP (IP): the palmar side or the tip of the index distal phalanx touches the object (a timer button). It is a non-grasping posture.",
+   "note": "Index fully extended, middle, ring and pinky at their full curl, thumb resting against the middle finger."
+  },
+  "tip_to_tip": {
+   "definition": "Not one of AHAP's grasp types. Feix #24 Tip Pinch: precision grasp, pad opposition, thumb abducted. Checked here as: the tip of the thumb (its last 9 mm) meets the tip of the index.",
+   "note": "Middle, ring and pinky are parked at 45° (chosen here)."
+  }
+ },
+ "design": [
+  "**Thumb (reference 4).** Their advice is to drive thumb abduction separately from flexion. V2 has separate servos for both. The thumb pull cord still depends on both angles, so the software has to compensate for them.",
+  "**Synergies (reference 3).** The long fingers moved largely together and the thumb separately, and one shared motor for middle, ring and little fingers was consistent with their data. V2 keeps one servo per finger. In the power grasps here each finger stops at its own angle (cylindrical grip: index MCP 23°, ring 36°), so a shared motor would need a differential to do the same.",
+  "**Weak grasps (reference 3).** Extension grip, pulp pinch, spherical and cylindrical grip did worst in their tests; among the causes they name are distal segments that cannot stay extended, limited thumb opposition, a flat palm and low friction. On V2 the extension grip also needs bent distal joints, and the spherical and cylindrical grips are the two that fail a rule. Pulp pinch meets the rules here, but only kinematically."
+ ],
+ "limits": [
+  "Geometry only: no forces, springs, friction or grasp stability. AHAP also scores holding each object while the hand is turned 180°; that and the AHAP score itself need a built hand.",
+  "'Contact' means a gap of at most 1.5 mm. The virtual object may overlap the hand by about 1 mm, standing in for pad compression.",
+  "Closing on an object takes the largest cord travel each finger reaches without entering it. Spring stiffness is ignored, so a real hand may settle into another MCP / PIP split.",
+  "Objects are plain cylinders, spheres and boxes placed by an optimiser, not YCB meshes. The mini soccer ball diameter (140 mm) is assumed.",
+  "The hand is 1.5 × the Aero Hand Open, larger than a typical human hand, while the objects keep their real size.",
+  "There is no finger ab/adduction joint, so spread-finger shapes are not possible.",
+  "The search is random-seeded and finite: a failed rule means no pose was found, not that none exists.",
+  "These poses have not been uploaded to the Onshape document."
+ ]
+}

@@ -16,6 +16,11 @@ Run from this folder. `V2_CACHE` is a scratch directory for intermediate BREP fi
 | 10 | `python print_plates.py` | P1S and A1 mini plates, `PRINT_PLATE_GUIDE.md` (needs `prusa-slicer`) |
 | 11 | `python render_views.py ../renders` | inspection renders |
 | 12 | `python animate.py ../renders/V2_kinematics.gif` | open ↔ fist animation |
+| 13 | `python rom.py` | range of motion, one digit at a time (`rom.json`, exact solid test) |
+| 14 | `python gestures.py` | solves the 12 gesture configurations (`gestures.json`, about 1–2 h on 4 cores; `handmodel.py` is the contact model) |
+| 15 | `python gesture_check.py` | AHAP posture rules, servo angles, solid overlaps |
+| 16 | `python gesture_render.py poses` then `... rom` | gesture renders, range-of-motion image and GIF |
+| 17 | `python make_report.py` | `../GESTURES_V2.md` (text notes in `gesture_notes.json`) |
 
 `coupon.py` writes the fit-test coupon. Full run is roughly an hour, mostly steps 1, 3 and 5.
 
