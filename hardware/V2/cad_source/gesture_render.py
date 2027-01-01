@@ -2,6 +2,8 @@
 
 usage: python gesture_render.py poses            ../renders/gestures/*.png + gesture_overview.png
        python gesture_render.py rom              ../renders/rom_min_max.png + rom_one_finger.gif
+       python gesture_render.py gifs [plan]      ../renders/gestures/*.gif + gesture_motion.json
+                                                 ("plan": only choose and check the motion paths)
 """
 import json, os, sys, tempfile
 import numpy as np
@@ -18,6 +20,7 @@ from rom import NEUTRAL
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "gestures.json")
 ROMF = os.path.join(HERE, "..", "rom.json")
+MOTION = os.path.join(HERE, "..", "gesture_motion.json")
 REND = os.path.join(HERE, "..", "renders")
 
 ISO = ((0.55, -0.72, 0.42), (0, 0, 1))
@@ -239,5 +242,117 @@ def rom_png_gif():
                        duration=hold, loop=0, optimize=True)
 
 
+# ---- one animation per gesture ---------------------------------------------------------------------
+STEPS = 12
+RELAXED = dict(thumb=(40, 15, 20), **{f: (45, 45) for f in FINGERS})
+# when each group of joints moves: (start, end) as fractions of the motion
+ORDERS = {
+    "all joints together":        dict(abd=(0, 1), thumb=(0, 1), fingers=(0, 1)),
+    "thumb opposes, then close":  dict(abd=(0, 0.4), thumb=(0.4, 1), fingers=(0.4, 1)),
+    "fingers first, then thumb":  dict(abd=(0, 0.5), thumb=(0.5, 1), fingers=(0, 0.7)),
+    "thumb first, then fingers":  dict(abd=(0, 0.3), thumb=(0.3, 0.6), fingers=(0.6, 1)),
+    "thumb last":                 dict(abd=(0.5, 0.75), thumb=(0.75, 1), fingers=(0, 0.5)),
+}
+SINK = 1.5             # mm a sampled hand point may be inside the virtual object on the way
+
+
+def between(start, goal, order, t):
+    def part(key):
+        a, b = order[key]
+        return float(np.clip((t - a) / (b - a), 0, 1))
+    mix = lambda a, b, k: round(a + (b - a) * k, 2)
+    th = [mix(start["thumb"][0], goal["thumb"][0], part("abd")),
+          mix(start["thumb"][1], goal["thumb"][1], part("thumb")),
+          mix(start["thumb"][2], goal["thumb"][2], part("thumb"))]
+    return dict(thumb=tuple(th), **{f: tuple(mix(a, b, part("fingers")) for a, b in zip(start[f], goal[f]))
+                                    for f in FINGERS})
+
+
+def plan(meta, parts):
+    """for every gesture the order of joint motion with no solid overlap and the least object penetration"""
+    from gestures import load_obj
+    from handmodel import Hand
+    from rom import pose_overlap
+    h = Hand(parts, spacing=1.0)
+    data = json.load(open(DATA))
+    out = {}
+    for name in ORDER:
+        e = data[name]
+        goal = {k: tuple(v) for k, v in e["pose"].items()}
+        start = RELAXED if name == "full_extension" else NEUTRAL
+        obj = load_obj(e["object"])
+
+        def depth(pose):
+            if obj is None or name == "platform":            # the platform plate is brought to the still hand
+                return 0.0
+            T = h.transforms(pose)
+            return max([0.0] + [-float(obj.sdf(h.points(T, l)).min()) for l in h.cloud if isinstance(l, (int, np.integer))])
+
+        options = []
+        for k, (label, order) in enumerate(ORDERS.items()):
+            poses = [between(start, goal, order, i / STEPS) for i in range(STEPS + 1)]
+            d = [depth(p) for p in poses]
+            hit = [i for i, v in enumerate(d) if v > SINK]
+            appear = hit[-1] + 1 if hit else 0               # first frame from which the object is clear
+            options.append((appear, k, label, poses, d))
+        best = None
+        for appear, k, label, poses, d in sorted(options, key=lambda o: (o[0], o[1])):
+            bad = []
+            for i, p in enumerate(poses):
+                found = pose_overlap(meta, parts, None, p, first=True)
+                if found:
+                    bad.append((i, found[0]))
+                    break
+            print(f"{name:16} '{label}': object from frame {appear}, solid overlap {bad or 'none'}", flush=True)
+            if best is None or not bad:
+                best = dict(order=label, object_from_frame=appear, overlaps=bad, poses=poses,
+                            max_object_depth_mm=round(max(d[appear:]), 2))
+            if not bad:
+                break
+        out[name] = best
+        json.dump(out, open(MOTION, "w"))
+    return out
+
+
+def gifs():
+    meta, parts = load_parts()
+    motion = json.load(open(MOTION)) if os.path.exists(MOTION) and "plan" not in sys.argv else plan(meta, parts)
+    if "plan" in sys.argv:
+        return
+    data = json.load(open(DATA))
+    size = (480, 600)
+    with tempfile.TemporaryDirectory() as tmp:
+        for k, name in enumerate(ORDER):
+            e, m = data[name], motion[name]
+            scenes = []
+            for i, pose in enumerate(m["poses"]):
+                _, it = hand_items(meta, parts, {a: tuple(b) for a, b in pose.items()}, "")
+                if e["object"] and i >= m["object_from_frame"]:
+                    o = dict(e["object"])
+                    if name == "platform":                   # comes down from the palm side
+                        o["centre"] = [o["centre"][0], o["centre"][1] - 70 * (1 - i / STEPS), o["centre"][2]]
+                    it.append((obj_poly(o), OBJ_RGB, 0.42, (0, 0, 0)))
+                scenes.append(it)
+            # one camera for all frames: fit it to everything that is ever drawn
+            b = np.array([it[0].GetBounds() for s in scenes for it in s])
+            bounds = [v for pair in zip(b[:, ::2].min(0), b[:, 1::2].max(0)) for v in pair]
+            title = f"{k + 1}. {e['info']['title']}"
+            sub = e["info"]["object"] if e["object"] else ("tips meet" if name == "tip_to_tip" else "no object")
+            frames = []
+            for i, it in enumerate(scenes):
+                pair = Image.new("RGB", (size[0] * 2, size[1]), "white")
+                for j, view in enumerate(VIEWS[name]):
+                    png = os.path.join(tmp, f"{name}_{i}_{j}.png")
+                    rv.render(it, view, png, size=size, bounds=bounds)
+                    pair.paste(Image.open(png).convert("RGB"), (size[0] * j, 0))
+                frames.append(caption(pair, title, sub).convert("P", palette=Image.ADAPTIVE, colors=128))
+            seq = frames + frames[-2:0:-1]
+            hold = [90] * len(seq)
+            hold[0], hold[len(frames) - 1] = 800, 1600
+            seq[0].save(os.path.join(REND, "gestures", f"{k + 1:02d}_{name}.gif"), save_all=True,
+                        append_images=seq[1:], duration=hold, loop=0, optimize=True)
+            print(name, "gif written", flush=True)
+
+
 if __name__ == "__main__":
-    {"poses": poses_png, "rom": rom_png_gif}[sys.argv[1]]()
+    {"poses": poses_png, "rom": rom_png_gif, "gifs": gifs}[sys.argv[1]]()

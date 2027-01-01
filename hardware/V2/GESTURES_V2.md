@@ -135,6 +135,10 @@ Thumb at abd 10, which puts it in the plane of the palm.
 
 ![Full hand extension](renders/gestures/01_full_extension.png)
 
+Motion: all joints together. Starts from a half-closed hand.
+
+![Full hand extension motion](renders/gestures/01_full_extension.gif)
+
 ### 2. Cylindrical grip
 
 AHAP (CG): the thumb's main axis is more than 60° from the object's main axis, and the object touches the palmar sides of the thumb, of all phalanges of at least three long fingers, and the palm. Feix #1 Large Diameter: power grasp, palm opposition, thumb abducted.
@@ -150,6 +154,10 @@ Coffee can (dia 102). **One rule fails:** only the pinky touches with all three 
 
 ![Cylindrical grip](renders/gestures/02_cylindrical.png)
 
+Motion: all joints together.
+
+![Cylindrical grip motion](renders/gestures/02_cylindrical.gif)
+
 ### 3. Spherical grip
 
 AHAP (SG): the object touches the palmar sides of the thumb, of all phalanges of at least three long fingers, and the palm. Feix #11 Power Sphere: power grasp, palm opposition, thumb abducted.
@@ -163,6 +171,10 @@ AHAP (SG): the object touches the palmar sides of the thumb, of all phalanges of
 Mini soccer ball. **One rule fails:** only the pinky touches with all three phalanges; middle and ring touch with two, the index only with its distal one (gaps up to 12 mm). The softball (dia 96) met as many rules with worse contact and the apple (dia 75) fewer. A larger search around this pose did not change the result.
 
 ![Spherical grip](renders/gestures/03_spherical.png)
+
+Motion: all joints together.
+
+![Spherical grip motion](renders/gestures/03_spherical.gif)
 
 ### 4. Pulp pinch
 
@@ -179,6 +191,10 @@ Marker (dia 10.5) held between the thumb and index pads. Middle, ring and pinky 
 
 ![Pulp pinch](renders/gestures/04_pulp_pinch.png)
 
+Motion: all joints together.
+
+![Pulp pinch motion](renders/gestures/04_pulp_pinch.gif)
+
 ### 5. Tripod pinch
 
 AHAP (TP): the object is touched by the radial side of the middle finger and by the palmar sides of the distal phalanges of thumb and index. Feix #14 Tripod: precision grasp, pad opposition.
@@ -193,6 +209,10 @@ Golf ball (dia 42.7). Ring and pinky are parked at 70° (chosen here).
 
 ![Tripod pinch](renders/gestures/05_tripod_pinch.png)
 
+Motion: all joints together.
+
+![Tripod pinch motion](renders/gestures/05_tripod_pinch.gif)
+
 ### 6. Lateral pinch
 
 AHAP (LP): the object touches at least the palmar side of the thumb's distal phalanx and the radial side of the index. Feix #16 Lateral: intermediate grasp, side opposition, thumb adducted.
@@ -206,6 +226,10 @@ Key modelled as a 43 × 23 × 2.2 plate. Middle, ring and pinky are parked at 75
 
 ![Lateral pinch](renders/gestures/06_lateral_pinch.png)
 
+Motion: all joints together.
+
+![Lateral pinch motion](renders/gestures/06_lateral_pinch.gif)
+
 ### 7. Hook grip
 
 AHAP (H): the object touches the palmar sides of at least three long fingers. Feix has #15 Fixed Hook, but excludes the gravity-dependent hook grip from the taxonomy.
@@ -217,6 +241,10 @@ AHAP (H): the object touches the palmar sides of at least three long fingers. Fe
 Rope (dia 6.4). MCP stays near 0° with PIP = DIP at 87°. With one tendon per finger this split forms only because the rope holds the proximal phalanges back; the hand cannot make this shape in empty air. The pinky wraps less: its MCP sits about 22 mm lower than the others, and the rope is straight.
 
 ![Hook grip](renders/gestures/07_hook.png)
+
+Motion: all joints together.
+
+![Hook grip motion](renders/gestures/07_hook.gif)
 
 ### 8. Diagonal volar grip
 
@@ -232,6 +260,10 @@ AHAP (DVG): the plane of the thumb phalanges is within 30° of the object's symm
 Screwdriver handle (dia 23) lying diagonally across the palm.
 
 ![Diagonal volar grip](renders/gestures/08_diagonal_volar.png)
+
+Motion: all joints together.
+
+![Diagonal volar grip motion](renders/gestures/08_diagonal_volar.gif)
 
 ### 9. Extension grip
 
@@ -249,6 +281,10 @@ The AHAP rules are met, but the shape is **not the human one**. People keep PIP 
 
 ![Extension grip](renders/gestures/09_extension.png)
 
+Motion: thumb last.
+
+![Extension grip motion](renders/gestures/09_extension.gif)
+
 ### 10. Platform posture
 
 AHAP (P): the object touches the palm, and every phalanx is within 30° of the palm. It is non-prehensile, so it is not in Feix's taxonomy.
@@ -261,6 +297,10 @@ AHAP (P): the object touches the palm, and every phalanx is within 30° of the p
 Same joint angles as full extension. Plate (dia 258 × 24), shown with the palm up.
 
 ![Platform posture](renders/gestures/10_platform.png)
+
+Motion: the hand stays flat and the plate is brought to the palm.
+
+![Platform posture motion](renders/gestures/10_platform.gif)
 
 ### 11. Index pointing
 
@@ -275,6 +315,10 @@ Index fully extended, middle, ring and pinky at their full curl, thumb resting a
 
 ![Index pointing](renders/gestures/11_index_pointing.png)
 
+Motion: all joints together.
+
+![Index pointing motion](renders/gestures/11_index_pointing.gif)
+
 ### 12. Tip-to-tip pinch
 
 Not one of AHAP's grasp types. Feix #24 Tip Pinch: precision grasp, pad opposition, thumb abducted. Checked here as: the tip of the thumb (its last 9 mm) meets the tip of the index.
@@ -285,6 +329,18 @@ Not one of AHAP's grasp types. Feix #24 Tip Pinch: precision grasp, pad oppositi
 Middle, ring and pinky are parked at 45° (chosen here).
 
 ![Tip-to-tip pinch](renders/gestures/12_tip_to_tip.png)
+
+Motion: all joints together.
+
+![Tip-to-tip pinch motion](renders/gestures/12_tip_to_tip.gif)
+
+## Gestures as Onshape configurations
+
+In the Onshape document [`AERO-HAND_V2_DS3215`](https://cad.onshape.com/documents/daab2a740d943c2373b2fb10), open the Part Studio **`AERO_HAND_V2_gestures`** and pick a gesture in the **Configurations** panel (input `Gesture`). The same twelve configurations are available when the Part Studio is inserted into an assembly. Version `V2_R1_gestures`.
+
+* A custom feature `Pose hand` (Feature Studio `pose_hand`, generated as `cad_source/pose_hand.fs`) moves the bodies of each link and creates the virtual object.
+* These are static poses. There are no mates, so joints cannot be dragged, and springs and cords are left out.
+* To change a pose, edit `gestures.json`, then run `onshape_gestures.py build`, `push` and `check`.
 
 ## 6. What the papers say about this design
 
@@ -315,5 +371,8 @@ python gestures.py               # ../gestures.json
 python gesture_check.py          # rules, servo angles, overlaps
 python gesture_render.py poses
 python gesture_render.py rom
+python gesture_render.py gifs    # one GIF per gesture, ../gesture_motion.json
+python onshape_gestures.py build WORKDIR && python onshape_gestures.py push WORKDIR
+python onshape_gestures.py check WORKDIR
 python make_report.py            # this file
 ```

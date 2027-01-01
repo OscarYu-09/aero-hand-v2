@@ -44,7 +44,7 @@ def actor(pd, rgb, opacity=1.0, offset=(0, 0, 0)):
     return a
 
 
-def render(items, view, path, size=(2000, 2400), label=None, zoom=1.0):
+def render(items, view, path, size=(2000, 2400), label=None, zoom=1.0, bounds=None):
     """items: list of (polydata, rgb, opacity, offset)"""
     ren = vtk.vtkRenderer(); ren.SetBackground(1, 1, 1)
     for it in items:
@@ -53,7 +53,7 @@ def render(items, view, path, size=(2000, 2400), label=None, zoom=1.0):
     win = vtk.vtkRenderWindow(); win.SetOffScreenRendering(1); win.SetAlphaBitPlanes(1); win.SetMultiSamples(0)
     win.AddRenderer(ren); win.SetSize(size[0] * 2, size[1] * 2)          # 2x supersampling
     cam = ren.GetActiveCamera(); cam.ParallelProjectionOn()
-    b = ren.ComputeVisiblePropBounds()
+    b = ren.ComputeVisiblePropBounds() if bounds is None else bounds          # fixed for animation frames
     c = np.array([(b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2])
     d = np.array(view[0], float); d /= np.linalg.norm(d)
     up = np.array(view[1], float); up -= d * (up @ d); up /= np.linalg.norm(up)

@@ -20,7 +20,9 @@ Run from this folder. `V2_CACHE` is a scratch directory for intermediate BREP fi
 | 14 | `python gestures.py` | solves the 12 gesture configurations (`gestures.json`, about 1–2 h on 4 cores; `handmodel.py` is the contact model) |
 | 15 | `python gesture_check.py` | AHAP posture rules, servo angles, solid overlaps |
 | 16 | `python gesture_render.py poses` then `... rom` | gesture renders, range-of-motion image and GIF |
-| 17 | `python make_report.py` | `../GESTURES_V2.md` (text notes in `gesture_notes.json`) |
+| 17 | `python gesture_render.py gifs` | one GIF per gesture; motion paths and their overlap check (`../gesture_motion.json`) |
+| 18 | `python make_report.py` | `../GESTURES_V2.md` (text notes in `gesture_notes.json`) |
+| 19 | `python onshape_gestures.py build DIR`, `push DIR`, `check DIR` | the 12 gestures as Onshape configurations (`pose_hand.fs`) |
 
 `coupon.py` writes the fit-test coupon. Full run is roughly an hour, mostly steps 1, 3 and 5.
 

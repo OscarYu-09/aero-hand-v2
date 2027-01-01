@@ -23,6 +23,10 @@ def stops(why):
     return "; ".join(f"`{a}` / `{b}`" for a, b, _ in why[:2]) if why else "joint limit"
 
 
+def motion_paths():
+    return load("gesture_motion.json")
+
+
 def how_split(name, pose):
     """does one tendon produce this MCP/PIP split in free motion, or does it need the object?"""
     if all(abs(pose[f][0] - pose[f][1]) <= 1.0 for f in FINGERS):
@@ -40,6 +44,7 @@ def pull_range(rom):
 
 def main():
     rom, g, notes = load("rom.json"), load("gestures.json"), load("gesture_notes.json", HERE)
+    motion = motion_paths()
     L = []
     w = L.append
     full = [n for n in ORDER if g[n]["rules_met"][0] == g[n]["rules_met"][1]]
@@ -176,6 +181,34 @@ def main():
         w("")
         w(f"![{e['info']['title']}](renders/gestures/{k + 1:02d}_{n}.png)")
         w("")
+        m = motion[n]
+        text = f"Motion: {m['order']}."
+        if n == "platform":
+            text = "Motion: the hand stays flat and the plate is brought to the palm."
+        if n == "full_extension":
+            text += " Starts from a half-closed hand."
+        if m["object_from_frame"] and e["object"]:
+            text += (f" The object is shown only from step {m['object_from_frame']} of {len(m['poses']) - 1}: "
+                     "before that the moving digits would pass through it.")
+        if m["overlaps"]:
+            i, (a, b, _) = m["overlaps"][0]
+            text += f" **Not collision free:** `{a}` meets `{b}` at step {i}."
+        w(text)
+        w("")
+        w(f"![{e['info']['title']} motion](renders/gestures/{k + 1:02d}_{n}.gif)")
+        w("")
+    w("## Gestures as Onshape configurations")
+    w("")
+    w("In the Onshape document [`AERO-HAND_V2_DS3215`](https://cad.onshape.com/documents/daab2a740d943c2373b2fb10), "
+      "open the Part Studio **`AERO_HAND_V2_gestures`** and pick a gesture in the **Configurations** panel "
+      "(input `Gesture`). The same twelve configurations are available when the Part Studio is inserted into an "
+      "assembly. Version `V2_R1_gestures`.")
+    w("")
+    w("* A custom feature `Pose hand` (Feature Studio `pose_hand`, generated as `cad_source/pose_hand.fs`) moves the "
+      "bodies of each link and creates the virtual object.")
+    w("* These are static poses. There are no mates, so joints cannot be dragged, and springs and cords are left out.")
+    w("* To change a pose, edit `gestures.json`, then run `onshape_gestures.py build`, `push` and `check`.")
+    w("")
     w("## 6. What the papers say about this design")
     w("")
     for line in notes["design"]:
@@ -199,6 +232,9 @@ def main():
     w("python gesture_check.py          # rules, servo angles, overlaps")
     w("python gesture_render.py poses")
     w("python gesture_render.py rom")
+    w("python gesture_render.py gifs    # one GIF per gesture, ../gesture_motion.json")
+    w("python onshape_gestures.py build WORKDIR && python onshape_gestures.py push WORKDIR")
+    w("python onshape_gestures.py check WORKDIR")
     w("python make_report.py            # this file")
     w("```")
     open(os.path.join(V2, "GESTURES_V2.md"), "w").write("\n".join(L) + "\n")

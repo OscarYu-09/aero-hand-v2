@@ -1,12 +1,12 @@
 # AERO-HAND V2 — CHECKPOINT
 
-> 最后更新：2027-01-01 (UTC)。**Loop 1–8 已全部执行完毕**，之后追加了 ROM 与手势构型研究，并做了修订 **R1**（加大 `spool_pull`，见下文）。 成果是 CAD 级验证，**没有实物打印/装配，没有做 FEA**。
+> 最后更新：2027-01-01 (UTC)。**Loop 1–8 已全部执行完毕**，之后追加了 ROM 与手势构型研究，并做了修订 **R1**（加大 `spool_pull`，见下文），12 个手势已做成 Onshape configurations 和 GIF。 成果是 CAD 级验证，**没有实物打印/装配，没有做 FEA**。
 > 收到 `Continue` 时：先读本文件；如要改进，从 "已知限制" 表挑项目做，不要重做已完成部分。
 
 ## 链接
 - Onshape Document `AERO-HAND_V2_DS3215`: https://cad.onshape.com/documents/daab2a740d943c2373b2fb10
 - **当前版本** `V2_R1_spool_pull13p5`: https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/9fdbd483a2b15f41620cc682
-- 旧版本 `V2_Loop8_FINAL`（12.5 mm `spool_pull`，不要用来打印 thumb sled / spool）: https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/090310fecd88af7b1b31b62d
+- 手势 configurations `V2_R1_gestures`: Part Studio `AERO_HAND_V2_gestures`（configuration input `Gesture`） https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/2dc6e22d1a7539344cec25e3/e/67b91ba47d45b8f074d7ee6f\n- 旧版本 `V2_Loop8_FINAL`（12.5 mm `spool_pull`，不要用来打印 thumb sled / spool）: https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/090310fecd88af7b1b31b62d
 - GitHub: https://github.com/OscarYu-09/aero-hand-v2/tree/claude/festive-turing-3mqo72/hardware/V2
 - 上游源文件（只读，未改动）: `hardware/CAD/Aero_Hand_Open_Right.stp`
 
@@ -39,9 +39,9 @@ Onshape 里请看 assembly `AERO_HAND_V2 (3)`（R1，由 blob `AERO_HAND_V2_R1_p
 | `renders/` | exploded、X-ray、tendon routing、open/fist、`V2_kinematics.gif` |
 | `stl_coupon/` | 试配件（先打印它） |
 | `cad_source/` | 参数化脚本，运行顺序见其中 `README.md` |
-| `GESTURES_V2.md`, `rom.json`, `gestures.json` | 单指 ROM 和 12 个手势构型（纯运动学，未上传 Onshape） |
+| `GESTURES_V2.md`, `rom.json`, `gestures.json` | 单指 ROM 和 12 个手势构型（纯运动学） |\n| `renders/gestures/*.gif`, `gesture_motion.json` | 每个手势一个动画；运动中间帧 0 solid overlap |\n| `cad_source/onshape_gestures.py`, `pose_hand.fs` | 生成 / 上传 / 检查 Onshape 手势 configurations |
 
-## 修订 R1：`spool_pull` 12.5 → 13.5 mm
+## Onshape 手势 configurations\n- 静态姿态：自定义 feature `Pose hand`（Feature Studio `pose_hand`）按 `Gesture` 旋转各 link 并生成虚拟物体；没有 mates；不含 spring / cord。\n- 12 个 configuration 已用 `onshape_gestures.py check` 对照本地模型：每个 body 的 bounding box 误差 ≤ 0.11 mm。\n- `palm_rear_shell` 在 Onshape 里能显示，但 Parasolid 算不出它的 tight bounding box / centroid（该件不动，匹配时跳过）。\n\n## 修订 R1：`spool_pull` 12.5 → 13.5 mm
 - 原因：完整 thumb 范围原来需要约 275° 舵机行程，DS3215 只有 270°；现在约 255°。
 - 连带改动：thumb pull palm idler 沿 −X 移 1 mm（保持 cord 离 `DS3215_flex` / `insert_M4_middle` ≥ 1.5 mm）。
 - 需要重新打印的零件：`spool_pull`、`chassis_thumb_sled`、`chassis_finger_plate`、`thumb_cmc_base`、`palm_pad`（只有很小变化）。其余打印件几何不变。
