@@ -1,11 +1,12 @@
 # AERO-HAND V2 — CHECKPOINT
 
-> 最后更新：2027-01-01 (UTC)。**Loop 1–8 已全部执行完毕**，之后追加了 ROM 与手势构型研究（见下文）。 成果是 CAD 级验证，**没有实物打印/装配，没有做 FEA**。
+> 最后更新：2027-01-01 (UTC)。**Loop 1–8 已全部执行完毕**，之后追加了 ROM 与手势构型研究，并做了修订 **R1**（加大 `spool_pull`，见下文）。 成果是 CAD 级验证，**没有实物打印/装配，没有做 FEA**。
 > 收到 `Continue` 时：先读本文件；如要改进，从 "已知限制" 表挑项目做，不要重做已完成部分。
 
 ## 链接
 - Onshape Document `AERO-HAND_V2_DS3215`: https://cad.onshape.com/documents/daab2a740d943c2373b2fb10
-- 最终版本 `V2_Loop8_FINAL`: https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/090310fecd88af7b1b31b62d
+- **当前版本** `V2_R1_spool_pull13p5`: https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/9fdbd483a2b15f41620cc682
+- 旧版本 `V2_Loop8_FINAL`（12.5 mm `spool_pull`，不要用来打印 thumb sled / spool）: https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/090310fecd88af7b1b31b62d
 - GitHub: https://github.com/OscarYu-09/aero-hand-v2/tree/claude/festive-turing-3mqo72/hardware/V2
 - 上游源文件（只读，未改动）: `hardware/CAD/Aero_Hand_Open_Right.stp`
 
@@ -22,7 +23,7 @@
 | Loop 7 — Bambu Lab Print Plates | ✅（估算来自 PrusaSlicer） | [V2_Loop7](https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/f5a092097f443981bce1f55e) |
 | Loop 8 — Renders, Animation, Manual | ✅ | [V2_Loop8_FINAL](https://cad.onshape.com/documents/daab2a740d943c2373b2fb10/v/090310fecd88af7b1b31b62d) |
 
-Onshape 里请看元素 `AERO_HAND_V2`（release 版导入的 assembly，297 instances，Loop4–8 几何相同）。
+Onshape 里请看 assembly `AERO_HAND_V2 (3)`（R1，由 blob `AERO_HAND_V2_R1_pull13p5.step` 导入，297 components）；`AERO_HAND_V2 (2)` 是 Loop4–8 的旧几何。
 它是**静态装配体，没有 mates**；pose、overlap、clearance 检查都是用 OpenCascade 脚本做的，不是 Onshape 的 interference 工具。
 文档里早期的 tab（loop2 Part Studio、旧 tendon assembly、两个未转换的 blob）仍然保留。
 
@@ -40,12 +41,18 @@ Onshape 里请看元素 `AERO_HAND_V2`（release 版导入的 assembly，297 ins
 | `cad_source/` | 参数化脚本，运行顺序见其中 `README.md` |
 | `GESTURES_V2.md`, `rom.json`, `gestures.json` | 单指 ROM 和 12 个手势构型（纯运动学，未上传 Onshape） |
 
+## 修订 R1：`spool_pull` 12.5 → 13.5 mm
+- 原因：完整 thumb 范围原来需要约 275° 舵机行程，DS3215 只有 270°；现在约 255°。
+- 连带改动：thumb pull palm idler 沿 −X 移 1 mm（保持 cord 离 `DS3215_flex` / `insert_M4_middle` ≥ 1.5 mm）。
+- 需要重新打印的零件：`spool_pull`、`chassis_thumb_sled`、`chassis_finger_plate`、`thumb_cmc_base`、`palm_pad`（只有很小变化）。其余打印件几何不变。
+- `struts.json`、打印盘、renders、STEP、`GESTURES_V2.md` 已同步更新；cord 长度与 mark 不变；ID 2 装 spool 前停在离 end stop 11°。
+
 ## 验证结果
 | 检查 | 结果 |
 |---|---|
-| Solid overlap（rest / open / half / fist / abd 45°） | 297 parts，全部 0 |
-| 动画中间帧（9 个） | 全部 0 |
-| Clearance ≥ 1.5 mm（spool 扫掠、abd linkage、palm cord、servo 之间） | 通过；唯一例外 thumb pull cord ↔ `DS3215_flex` = 1.49 mm。cord 导向孔（finger base、`thumb_cmc_base`）是功能接触，不计 |
+| Solid overlap（rest / open / half / fist / abd 45°，R1） | 297 parts，全部 0 |
+| 动画帧（11 个，含两端） | 全部 0 |
+| Clearance ≥ 1.5 mm（spool 扫掠、abd linkage、palm cord、servo 之间） | 全部通过（R1 消除了原来 1.49 mm 的例外）。cord 导向孔（finger base、`thumb_cmc_base`）是功能接触，不计 |
 | Palm cord 中心线穿过打印件 | 无 |
 | 螺丝工具通道（40 mm 直线） | 69 / 69；不需要拆任何 finger |
 | 打印件 OCC validity | 全部通过 |
@@ -74,13 +81,13 @@ clearance 检查**没有**覆盖 finger / thumb 指节在全行程中的 1.5 mm 
 | 11 | 指节内的 cord 孔按上游做法需要手钻 1.5 mm |
 | 12 | `683ZZ` 在本结构里是自由滑轮，没有 press-fit 座，所以 +0.20 mm 参数当前没有作用对象 |
 | 13 | M3 countersunk 建模长度 15 mm，实际买 M3×14 或 ×16 先试装；1 颗 M3 self-tap 没有 insert |
-| 14 | `thumb_pull` 舵机行程不足：完整 thumb 范围需要约 275°，DS3215 只有 270°。需软件限位或加大 `spool_pull` 半径（CAD 未改） |
+| 14 | `thumb_pull` 行程约 255°，加上归零时最多一个齿（14.4°）的余量，离 270° 只剩约 1°；若舵机实际行程不足 270°，需对 thumb MCP / IP 做软件限位。R1 加大半径使 thumb pull 的 tendon 力减小约 7% |
 
 ## 关键设计决策
 1. **SCALE = 1.5**：上游 1 / 2 mm pin → 1.5 / 3 mm dowel；M2→M3、M3→M4；MR52ZZ → 683ZZ。更小时 3 个 thumb servo 高度放不下。
 2. **布局**：4 个 finger servo 输出轴朝掌心、上下错落装在 `chassis_finger_plate`；3 个 thumb servo 在下层 `chassis_thumb_sled`。坐标见 `cad_source/layout.json`。
 3. **Abduction**：保留上游 parallelogram linkage，曲柄 18.0 mm、连杆 55.25 mm（由上游 STEP 的销轴反算）。
-4. **Spool**：finger 有效半径 15.0 mm（flange 15.85）、CMC flex 12.0、thumb pull 12.5。
+4. **Spool**：finger 有效半径 15.0 mm（flange 15.85）、CMC flex 12.0、thumb pull 13.5（flange 15.0）。
 5. **FDM 补偿**：dowel 孔 +0.15 mm radial；M3 / M4 heat-set insert 孔。参数在 `cad_source/params.py`。
 
 ## License

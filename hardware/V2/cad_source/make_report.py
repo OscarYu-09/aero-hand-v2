@@ -122,12 +122,12 @@ def main():
         w(f"| {abd} | " + " | ".join(f"{r['max']} (flex {r['flex']})" for r in rows) + " |")
     w("")
     lo, hi = pull_range(rom)
-    w(f"**Finding: `thumb_pull` runs out of travel.** Over the overlap-free thumb range the pull spool has to turn "
-      f"from {lo:.1f} to {hi:.1f}, a span of {hi - lo:.0f}. The DS3215-270 has {PART_JOINT:.0f}, and the assembly "
-      f"manual starts it 10 inside an end stop. The extreme combinations (high abduction with MCP near 90) "
-      f"are therefore not all reachable. Either limit them in software, for example MCP ≤ 83 at abd 100, or "
-      f"enlarge the effective radius of `spool_pull` from {R_SPOOL['pull']} to at least "
-      f"{R_SPOOL['pull'] * (hi - lo) / 260:.1f} mm and re-run the CAD checks. The CAD has not been changed.")
+    zero = SCALE_T * 2.5 * 10 / R_SPOOL["pull"]            # pull angle in the zeroing pose: abd 10, thumb open
+    assert hi - lo < PART_JOINT - 10, "thumb_pull range no longer fits the servo"
+    w(f"**`thumb_pull` travel.** Over the overlap-free thumb range the pull spool turns from {lo:.1f} to {hi:.1f}, a "
+      f"span of {hi - lo:.0f}, inside the {PART_JOINT:.0f} of the DS3215-270. This needs the enlarged `spool_pull` "
+      f"(effective radius {R_SPOOL['pull']} mm; the first release used 12.5 mm and needed 275). With the zero taken "
+      f"at abduction 10, thumb open, the range is {lo - zero:.1f} to +{hi - zero:.1f} from zero.")
     w("")
     w("## 4. Gestures")
     w("")

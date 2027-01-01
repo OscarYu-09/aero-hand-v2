@@ -11,28 +11,28 @@ results: slice again with your own Bambu profile before planning a print.
 
 | plate | material | parts | filament (g) | time |
 |---|---|---|---|---|
-| `P1S_PLA-PETG_plate1` | PLA-PETG | 14 | 457.91 | 1d 10h 55m 23s |
-| `P1S_PLA-PETG_plate2` | PLA-PETG | 22 | 313.28 | 23h 46m 1s |
-| `P1S_TPU95A_plate1` | TPU95A | 10 | 76.75 | 6h 50m 54s |
-| **total** | | 46 | **848** | **65 h 32 m** |
+| `P1S_PLA-PETG_plate1` | PLA-PETG | 14 | 457.63 | 1d 10h 57m 49s |
+| `P1S_PLA-PETG_plate2` | PLA-PETG | 22 | 313.92 | 23h 47m 51s |
+| `P1S_TPU95A_plate1` | TPU95A | 10 | 76.78 | 6h 51m 29s |
+| **total** | | 46 | **848** | **65 h 37 m** |
 
 ## A1mini (180x180x180 mm)
 
 | plate | material | parts | filament (g) | time |
 |---|---|---|---|---|
-| `A1mini_PLA-PETG_plate1` | PLA-PETG | 6 | 305.73 | 23h 16m 9s |
-| `A1mini_PLA-PETG_plate2` | PLA-PETG | 7 | 190.98 | 15h 28m 52s |
-| `A1mini_PLA-PETG_plate3` | PLA-PETG | 7 | 152.92 | 11h 22m 2s |
-| `A1mini_PLA-PETG_plate4` | PLA-PETG | 16 | 123.61 | 8h 59m 12s |
-| `A1mini_TPU95A_plate1` | TPU95A | 10 | 76.55 | 6h 48m 10s |
-| **total** | | 46 | **850** | **65 h 54 m** |
+| `A1mini_PLA-PETG_plate1` | PLA-PETG | 6 | 305.92 | 23h 14m 26s |
+| `A1mini_PLA-PETG_plate2` | PLA-PETG | 7 | 189.83 | 15h 23m 2s |
+| `A1mini_PLA-PETG_plate3` | PLA-PETG | 7 | 152.84 | 11h 28m 30s |
+| `A1mini_PLA-PETG_plate4` | PLA-PETG | 16 | 124.45 | 9h 0m 55s |
+| `A1mini_TPU95A_plate1` | TPU95A | 10 | 76.57 | 6h 48m 14s |
+| **total** | | 46 | **850** | **65 h 55 m** |
 
 ## Orientation per part
 
 | part | size X x Y x Z (mm) | overhang area (mm2) | rule |
 |---|---|---|---|
-| chassis_finger_plate | 109 x 80 x 10 | 3207 | flat plate |
-| chassis_thumb_sled | 121 x 53 x 62 | 2910 | least overhang |
+| chassis_finger_plate | 109 x 80 x 14 | 3184 | flat plate |
+| chassis_thumb_sled | 121 x 53 x 61 | 2877 | least overhang |
 | index_distal | 46 x 22 x 21 | 1043 | joint axis vertical: round pin holes, layers along the tendon |
 | index_distal_pad | 29 x 18 x 21 | 572 | joint axis vertical: round pin holes, layers along the tendon |
 | index_finger_base | 29 x 17 x 20 | 401 | joint axis vertical: round pin holes, layers along the tendon |
@@ -68,7 +68,7 @@ results: slice again with your own Bambu profile before planning a print.
 | spool_index | 32 x 32 x 8 | 154 | axis vertical, groove printed round |
 | spool_middle | 32 x 32 x 8 | 154 | axis vertical, groove printed round |
 | spool_pinky | 32 x 32 x 8 | 154 | axis vertical, groove printed round |
-| spool_pull | 28 x 28 x 8 | 184 | axis vertical, groove printed round |
+| spool_pull | 30 x 30 x 8 | 198 | axis vertical, groove printed round |
 | spool_ring | 32 x 32 x 8 | 154 | axis vertical, groove printed round |
 | thumb_abd_lever | 30 x 15 x 10 | 149 | flat, linkage loads in the layer plane |
 | thumb_abd_link | 64 x 11 x 4 | 0 | flat, linkage loads in the layer plane |

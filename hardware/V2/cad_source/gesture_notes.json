@@ -2,7 +2,7 @@
  "summary": [
   "Single finger, all joints together: index and pinky 0–88, middle and ring 0–87.",
   "Thumb: abduction 10–100, CMC flex 0–55 (only 0–37 at abd 10), MCP = IP up to 90 but as low as 42 when abduction and flex are both high.",
-  "One design problem found: the thumb pull servo needs about 275° of travel for the full thumb range (§3)."
+  "The full thumb range fits the 270° servo since `spool_pull` was enlarged to an effective radius of 13.5 mm (§3)."
  ],
  "sources": [
   [

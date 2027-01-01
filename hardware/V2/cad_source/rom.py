@@ -13,11 +13,12 @@ import audit
 from audit import load_parts, posed
 from kin import link_transforms
 from common import volume
+from params import SCALE, SPOOL
 from handmodel import FINGERS, MCP_C, PIP_C, DIP_C, internal
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rom.json")
-SCALE_T = 1.5
-R_SPOOL = dict(finger=15.0, flex=12.0, pull=12.5)
+SCALE_T = SCALE
+R_SPOOL = dict(finger=SPOOL["index"][0], flex=SPOOL["flex"][0], pull=SPOOL["pull"][0])
 NEUTRAL = dict(thumb=(10, 0, 0), **{f: (0, 0) for f in FINGERS})
 
 

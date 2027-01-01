@@ -17,7 +17,7 @@ CLR = 0.4                             # print clearance around servo case
 # ---- spools (effective tendon radius, flange radius) -----------------------------
 SPOOL = {                             # travel needed = upstream travel * SCALE
     "index": (15.0, 15.85), "middle": (15.0, 15.85), "ring": (15.0, 15.85), "pinky": (15.0, 15.85),
-    "flex": (12.0, 13.5), "pull": (12.5, 14.0),
+    "flex": (12.0, 13.5), "pull": (13.5, 15.0),
 }
 SPOOL_H = 8.0                         # spool thickness
 GROOVE_ABOVE_CASE = 7.0               # tendon groove centre above case top face

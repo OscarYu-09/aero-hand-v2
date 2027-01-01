@@ -47,7 +47,7 @@ Driver envelope: blade radius 1.6 mm (M3) / 2.0 mm (M4), straight, 40 mm long, o
 | screw_M4x10_index_4 | M4 | finger plate: servos | - | bearing_683ZZ_idler_index, palm_front_shell, palm_pad |
 | screw_M4x10_middle_1 | M4 | finger plate: servos | - | palm_front_shell, palm_pad, spool_middle |
 | screw_M4x10_middle_2 | M4 | finger plate: servos | - | palm_front_shell, palm_pad |
-| screw_M4x10_middle_3 | M4 | finger plate: servos | - | chassis_thumb_sled, palm_front_shell, palm_pad, spool_middle |
+| screw_M4x10_middle_3 | M4 | finger plate: servos | - | palm_front_shell, palm_pad, spool_middle |
 | screw_M4x10_middle_4 | M4 | finger plate: servos | - | palm_front_shell, palm_pad |
 | screw_M4x10_pinky_1 | M4 | finger plate: servos | - | palm_front_shell, palm_pad, spool_pinky |
 | screw_M4x10_pinky_2 | M4 | finger plate: servos | - | palm_front_shell, palm_pad |

@@ -104,7 +104,8 @@ The two chassis are built up **separately** and only meet inside the dorsal shel
 keeps every screw reachable with a straight hex key (`TOOL_ACCESS.md`).
 
 1. Power each servo from a tester and drive it to the start position before mounting:
-   * IDs 1–6: 10° inside one end stop, on the side from which the cord will be wound in.
+   * IDs 1 and 3–6: 10° inside one end stop, on the side from which the cord will be wound in.
+   * ID 2 (thumb pull): the same, but **11°** inside (it uses the most travel, §10).
    * ID 0: centre (135°).
 2. IDs 1, 2, 0 into `chassis_thumb_sled`, 4 × M4 × 10 each. Route the leads of 1 and 2 behind the
    other servos (wiring is outside the scope of this revision).
@@ -134,7 +135,7 @@ phalanx path), so knot at the mark and then trim; do not cut to the mark.
 | coupling (4 fingers + thumb) | – | 250 mm each | – |
 
 Pass the cord through the anchor hole of the spool, tie the stopper knot, seat it in the knot pocket,
-and wrap toward the tangent shown in `renders/tendon_front.png`. Do not tighten the M3 × 8 fully yet.
+and wrap toward the tangent shown in `renders/V2_tendon_routing_front.png`. Do not tighten the M3 × 8 fully yet.
 
 ## 8. Into the dorsal shell, then string
 
@@ -166,7 +167,8 @@ and wrap toward the tangent shown in `renders/tendon_front.png`. Do not tighten 
 
 ## 10. Pre-tensioning and zeroing
 
-For each of IDs 1–6, with the hand unpowered and the joint fully open:
+For each of IDs 1–6, with the hand unpowered and the joint fully open (for the thumb cords, IDs 1 and 2,
+also hold the thumb at abduction URDF 10°: both cords change length with abduction):
 
 1. Lift the spool off the spline, rotate it until the cord has no slack (the return spring just starts
    to resist), and seat it on the nearest tooth (25T = 14.4° per tooth).
@@ -180,8 +182,9 @@ For each of IDs 1–6, with the hand unpowered and the joint fully open:
    would reach the palm pad); thumb abduction **URDF 10°–100°** (−45°…+45° from the model pose). Do
    not command abduction below URDF 10°: the thumb metacarpal reaches the flex servo there. Thumb CMC
    flex ≤ 37° at abduction 10°, and the thumb MCP / IP limit falls to 42° when abduction and flex are
-   both high (table in `GESTURES_V2.md` §3). Also keep the `thumb_pull` command within the servo
-   travel: the full thumb range needs about 275°, more than the 270° of the servo.
+   both high (table in `GESTURES_V2.md` §3). With the zeros of §10
+   the full thumb range uses about −10° … +244° of `thumb_pull`, inside the servo travel. The margin is
+   small: if your servo reaches less than 270°, limit the thumb MCP / IP at high abduction in software.
 
 ## 11. Final checks
 

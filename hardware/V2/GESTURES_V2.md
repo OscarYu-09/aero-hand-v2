@@ -8,7 +8,7 @@ A kinematic study on the V2 CAD model. It is not a test of a built hand: no forc
 * **12 of 12** have no solid-to-solid overlap in the exact CAD test.
 * Single finger, all joints together: index and pinky 0–88, middle and ring 0–87.
 * Thumb: abduction 10–100, CMC flex 0–55 (only 0–37 at abd 10), MCP = IP up to 90 but as low as 42 when abduction and flex are both high.
-* One design problem found: the thumb pull servo needs about 275° of travel for the full thumb range (§3).
+* The full thumb range fits the 270° servo since `spool_pull` was enlarged to an effective radius of 13.5 mm (§3).
 
 ![overview](renders/gesture_overview.png)
 
@@ -28,7 +28,7 @@ A kinematic study on the V2 CAD model. It is not a test of a built hand: no forc
 * Fingers: `MCP`, `PIP`, `DIP`. The coupling cord makes `DIP` = `PIP`. One servo per finger.
 * Thumb: `CMC abd` (URDF angle, 10 = thumb in the palm plane, 100 = fully opposed), `CMC flex`, `MCP` = `IP` (coupling cord). Three servos.
 * Finger servo rotation = 1.5·(12.4912·MCP + 16.3211·PIP) / 15.
-* `thumb_flex` = 1.5·(2.5·abd + 12.4931·flex) / 12; `thumb_pull` = 1.5·(2.5·abd − 2.5·flex + 21.9372·MCP) / 12.5; `thumb_abd` = abd.
+* `thumb_flex` = 1.5·(2.5·abd + 12.4931·flex) / 12; `thumb_pull` = 1.5·(2.5·abd − 2.5·flex + 21.9372·MCP) / 13.5; `thumb_abd` = abd.
 * `gestures.json` also holds each pose as the 16 `sdk_joint_positions` of the upstream SDK.
 
 **One tendon per finger.** The servo sets only the total cord travel. In free motion the three joints bend together (the upstream SDK assumes equal angles; the real ratio depends on the springs). A pose with MCP ≠ PIP appears only when an object stops one segment, so such poses cannot be commanded in empty air.
@@ -69,7 +69,7 @@ Maximum `MCP` = `IP` for each `CMC abd` / `CMC flex` combination:
 | 70 | 90 (flex 0) | 90 (flex 28) | 50 (flex 55) |
 | 100 | 90 (flex 0) | 75 (flex 28) | 42 (flex 55) |
 
-**Finding: `thumb_pull` runs out of travel.** Over the overlap-free thumb range the pull spool has to turn from -8.1 to 266.9, a span of 275. The DS3215-270 has 270, and the assembly manual starts it 10 inside an end stop. The extreme combinations (high abduction with MCP near 90) are therefore not all reachable. Either limit them in software, for example MCP ≤ 83 at abd 100, or enlarge the effective radius of `spool_pull` from 12.5 to at least 13.2 mm and re-run the CAD checks. The CAD has not been changed.
+**`thumb_pull` travel.** Over the overlap-free thumb range the pull spool turns from -7.5 to 247.1, a span of 255, inside the 270 of the DS3215-270. This needs the enlarged `spool_pull` (effective radius 13.5 mm; the first release used 12.5 mm and needed 275). With the zero taken at abduction 10, thumb open, the range is -10.3 to +244.4 from zero.
 
 ## 4. Gestures
 
@@ -110,17 +110,17 @@ Maximum `MCP` = `IP` for each `CMC abd` / `CMC flex` combination:
 | configuration | `thumb_abd` | `thumb_flex` | `thumb_pull` | `index` | `middle` | `ring` | `pinky` |
 |---|---|---|---|---|---|---|---|
 | Full hand extension | 10 | 3 | 3 | 0 | 0 | 0 | 0 |
-| Cylindrical grip | 82 | 56 | 90 | 73 | 90 | 106 | 104 |
-| Spherical grip | 57 | 50 | 90 | 112 | 90 | 89 | 79 |
+| Cylindrical grip | 82 | 56 | 83 | 73 | 90 | 106 | 104 |
+| Spherical grip | 57 | 50 | 83 | 112 | 90 | 89 | 79 |
 | Pulp pinch | 30 | 93 | 2 | 156 | 130 | 130 | 130 |
-| Tripod pinch | 67 | 57 | 106 | 126 | 131 | 202 | 202 |
-| Lateral pinch | 42 | 61 | 81 | 175 | 216 | 216 | 216 |
+| Tripod pinch | 67 | 57 | 98 | 126 | 131 | 202 | 202 |
+| Lateral pinch | 42 | 61 | 75 | 175 | 216 | 216 | 216 |
 | Hook grip | 10 | 3 | 3 | 143 | 147 | 144 | 67 |
 | Diagonal volar grip | 40 | 94 | -1 | 203 | 203 | 214 | 222 |
-| Extension grip | 98 | 59 | 135 | 224 | 225 | 222 | 205 |
+| Extension grip | 98 | 59 | 125 | 224 | 225 | 222 | 205 |
 | Platform posture | 10 | 3 | 3 | 0 | 0 | 0 | 0 |
-| Index pointing | 72 | 57 | 161 | 0 | 251 | 251 | 254 |
-| Tip-to-tip pinch | 66 | 103 | 16 | 142 | 130 | 130 | 130 |
+| Index pointing | 72 | 57 | 150 | 0 | 251 | 251 | 254 |
+| Tip-to-tip pinch | 66 | 103 | 15 | 142 | 130 | 130 | 130 |
 
 ## 5. Each configuration against its definition
 
@@ -142,9 +142,9 @@ AHAP (CG): the thumb's main axis is more than 60° from the object's main axis, 
 * ✅ thumb main axis vs object axis > 60 deg: 86 deg
 * ✅ palmar side of the thumb contacts: dist phalanx gap 0.0 mm
 * ❌ all phalanges of at least 3 long fingers contact: index 1/3 (d); middle 1/3 (d); ring 2/3 (pd); pinky 3/3 (pmd)
-* ✅ palm contacts: gap 0.2 mm
+* ✅ palm contacts: gap 0.4 mm
 * ✅ no solid overlap
-* deepest overlap of hand and virtual object: 0.4 mm
+* deepest overlap of hand and virtual object: 0.41 mm
 
 Coffee can (dia 102). **One rule fails:** only the pinky touches with all three phalanges; the segments of index, middle and ring that miss are 1–5 mm from the can. The smaller chips can (dia 75) met no more rules, and a second, larger search around this pose did not change which segments touch. Soft pads might close gaps this small; that is not modelled.
 
@@ -158,7 +158,7 @@ AHAP (SG): the object touches the palmar sides of the thumb, of all phalanges of
 * ❌ all phalanges of at least 3 long fingers contact: index 1/3 (d); middle 2/3 (pd); ring 2/3 (pd); pinky 3/3 (pmd)
 * ✅ palm contacts: gap 1.1 mm
 * ✅ no solid overlap
-* deepest overlap of hand and virtual object: 0.59 mm
+* deepest overlap of hand and virtual object: 0.58 mm
 
 Mini soccer ball. **One rule fails:** only the pinky touches with all three phalanges; middle and ring touch with two, the index only with its distal one (gaps up to 12 mm). The softball (dia 96) met as many rules with worse contact and the apple (dia 75) fewer. A larger search around this pose did not change the result.
 
@@ -173,7 +173,7 @@ AHAP (PP): the object touches the palmar side of the thumb's distal phalanx and 
 * ✅ no other long finger touches: nearest 37 mm
 * ✅ no contact with the palm: nearest 24 mm
 * ✅ no solid overlap
-* deepest overlap of hand and virtual object: 0.45 mm
+* deepest overlap of hand and virtual object: 0.41 mm
 
 Marker (dia 10.5) held between the thumb and index pads. Middle, ring and pinky are parked at 45° to be out of the way; that value was chosen here, no source gives it.
 
@@ -187,7 +187,7 @@ AHAP (TP): the object is touched by the radial side of the middle finger and by 
 * ✅ palmar side of the index distal phalanx contacts: gap 0.0 mm
 * ✅ radial side of the middle finger contacts: gap 0.0 mm
 * ✅ no solid overlap
-* deepest overlap of hand and virtual object: 0.55 mm
+* deepest overlap of hand and virtual object: 0.54 mm
 
 Golf ball (dia 42.7). Ring and pinky are parked at 70° (chosen here).
 
@@ -200,7 +200,7 @@ AHAP (LP): the object touches at least the palmar side of the thumb's distal pha
 * ✅ palmar side of the thumb distal phalanx contacts: dist phalanx gap 0.0 mm
 * ✅ radial side of the index finger contacts: gap 0.0 mm
 * ✅ no solid overlap
-* deepest overlap of hand and virtual object: 1.1 mm
+* deepest overlap of hand and virtual object: 1.09 mm
 
 Key modelled as a 43 × 23 × 2.2 plate. Middle, ring and pinky are parked at 75° (chosen here). The thumb abduction the search chose is a middle value, not a fully adducted thumb. The virtual key overlaps the modelled surfaces by about 1 mm, more than in the other grasps.
 
@@ -212,7 +212,7 @@ AHAP (H): the object touches the palmar sides of at least three long fingers. Fe
 
 * ✅ object contacts the palmar side of at least 3 long fingers: 4 fingers (index, middle, ring, pinky)
 * ✅ no solid overlap
-* deepest overlap of hand and virtual object: 0.49 mm
+* deepest overlap of hand and virtual object: 0.52 mm
 
 Rope (dia 6.4). MCP stays near 0° with PIP = DIP at 87°. With one tendon per finger this split forms only because the rope holds the proximal phalanges back; the hand cannot make this shape in empty air. The pinky wraps less: its MCP sits about 22 mm lower than the others, and the rope is straight.
 
@@ -227,7 +227,7 @@ AHAP (DVG): the plane of the thumb phalanges is within 30° of the object's symm
 * ✅ palm contacts: gap 0.0 mm
 * ✅ at least 3 long fingers contact: 4 fingers (index, middle, ring, pinky)
 * ✅ no solid overlap
-* deepest overlap of hand and virtual object: 0.53 mm
+* deepest overlap of hand and virtual object: 0.55 mm
 
 Screwdriver handle (dia 23) lying diagonally across the palm.
 
@@ -241,9 +241,9 @@ AHAP (EG): the object touches the palmar sides of the distal and intermediate ph
 * ✅ distal and intermediate phalanges of at least 3 long fingers contact: 3 fingers
 * ✅ distal phalanx axes vs object side < 30 deg: largest 12 deg
 * ✅ thumb and fingers on opposite large faces: thumb tip -19 mm from box mid-plane
-* ℹ️ per finger: index med 0.8 / dist 0.2 mm, 2 deg; middle med 2.9 / dist 2.6 mm, 3 deg; ring med 0.6 / dist 0.2 mm, 0 deg; pinky med 0.4 / dist 0.0 mm, 12 deg
+* ℹ️ per finger: index med 0.8 / dist 0.4 mm, 2 deg; middle med 2.8 / dist 2.4 mm, 3 deg; ring med 0.4 / dist 0.3 mm, 0 deg; pinky med 0.3 / dist 0.0 mm, 12 deg
 * ✅ no solid overlap
-* deepest overlap of hand and virtual object: 0.52 mm
+* deepest overlap of hand and virtual object: 0.53 mm
 
 The AHAP rules are met, but the shape is **not the human one**. People keep PIP and DIP nearly straight here, with the thumb adducted; the pose found bends PIP = DIP to about 87° to lay the distal pads on the box, and abducts the thumb fully to reach the opposite face. Reference 3 names keeping the distal segments extended while the MCP flexes as the reason tendon-driven hands do badly at this grip.
 
@@ -256,7 +256,7 @@ AHAP (P): the object touches the palm, and every phalanx is within 30° of the p
 * ✅ object contacts the palm: gap 0.0 mm
 * ✅ angle between every phalanx and the palm < 30 deg: largest 2.4 deg (pinky)
 * ✅ no solid overlap
-* deepest overlap of hand and virtual object: 0.03 mm
+* deepest overlap of hand and virtual object: 0.05 mm
 
 Same joint angles as full extension. Plate (dia 258 × 24), shown with the palm up.
 
@@ -269,7 +269,7 @@ AHAP (IP): the palmar side or the tip of the index distal phalanx touches the ob
 * ✅ palmar side or tip of the index distal phalanx contacts the object: gap 0.0 mm
 * ✅ no other finger touches the button (extra check, not an AHAP rule): nearest 124 mm
 * ✅ no solid overlap
-* deepest overlap of hand and virtual object: 0.11 mm
+* deepest overlap of hand and virtual object: 0.17 mm
 
 Index fully extended, middle, ring and pinky at their full curl, thumb resting against the middle finger.
 
@@ -279,7 +279,7 @@ Index fully extended, middle, ring and pinky at their full curl, thumb resting a
 
 Not one of AHAP's grasp types. Feix #24 Tip Pinch: precision grasp, pad opposition, thumb abducted. Checked here as: the tip of the thumb (its last 9 mm) meets the tip of the index.
 
-* ✅ thumb tip meets index tip (Feix tip pinch): gap 0.4 mm
+* ✅ thumb tip meets index tip (Feix tip pinch): gap 0.2 mm
 * ✅ no solid overlap
 
 Middle, ring and pinky are parked at 45° (chosen here).

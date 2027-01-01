@@ -309,7 +309,7 @@ entry = np.array([24.0, -21.75, -113.4])
 TENDONS["flex"] = horizontal_wrap("flex", entry) + [entry]
 # thumb pull: spool -> palm idler -> upstream idler on the A2 axis
 entry = np.array([30.5, -21.75, -130.6])
-G1 = np.array([8.5, -18.5, layout()["pull"][2] + GROOVE_ABOVE_CASE - 1.0])
+G1 = np.array([7.5, -18.5, layout()["pull"][2] + GROOVE_ABOVE_CASE - 1.0])   # x: cord >= 1.5 mm from DS3215_flex and insert_M4_middle
 TENDONS["pull"] = horizontal_wrap("pull", G1) + [G1, entry]
 d1 = G1 - TENDONS["pull"][-3]; d2 = entry - G1
 d1 /= np.linalg.norm(d1); d2 /= np.linalg.norm(d2)

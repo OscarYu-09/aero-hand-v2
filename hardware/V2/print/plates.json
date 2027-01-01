@@ -21,8 +21,8 @@
       "thumb_abd_lever",
       "pinky_mcp_knuckle"
      ],
-     "grams": 457.91,
-     "time": "1d 10h 55m 23s"
+     "grams": 457.63,
+     "time": "1d 10h 57m 49s"
     },
     {
      "file": "P1S_PLA-PETG_plate2",
@@ -51,8 +51,8 @@
       "ring_mcp_knuckle",
       "middle_mcp_knuckle"
      ],
-     "grams": 313.28,
-     "time": "23h 46m 1s"
+     "grams": 313.92,
+     "time": "23h 47m 51s"
     },
     {
      "file": "P1S_TPU95A_plate1",
@@ -69,8 +69,8 @@
       "ring_distal_pad",
       "middle_distal_pad"
      ],
-     "grams": 76.75,
-     "time": "6h 50m 54s"
+     "grams": 76.78,
+     "time": "6h 51m 29s"
     }
    ],
    "unplaced": []
@@ -88,8 +88,8 @@
       "thumb_abd_link",
       "thumb_abd_lever"
      ],
-     "grams": 305.73,
-     "time": "23h 16m 9s"
+     "grams": 305.92,
+     "time": "23h 14m 26s"
     },
     {
      "file": "A1mini_PLA-PETG_plate2",
@@ -101,10 +101,10 @@
       "pinky_medial",
       "pinky_distal",
       "ring_distal",
-      "spool_pull"
+      "spool_flex"
      ],
-     "grams": 190.98,
-     "time": "15h 28m 52s"
+     "grams": 189.83,
+     "time": "15h 23m 2s"
     },
     {
      "file": "A1mini_PLA-PETG_plate3",
@@ -118,8 +118,8 @@
       "spool_index",
       "pinky_finger_base"
      ],
-     "grams": 152.92,
-     "time": "11h 22m 2s"
+     "grams": 152.84,
+     "time": "11h 28m 30s"
     },
     {
      "file": "A1mini_PLA-PETG_plate4",
@@ -133,7 +133,7 @@
       "spool_middle",
       "spool_ring",
       "spool_pinky",
-      "spool_flex",
+      "spool_pull",
       "ring_finger_base",
       "index_finger_base",
       "middle_finger_base",
@@ -142,8 +142,8 @@
       "ring_mcp_knuckle",
       "middle_mcp_knuckle"
      ],
-     "grams": 123.61,
-     "time": "8h 59m 12s"
+     "grams": 124.45,
+     "time": "9h 0m 55s"
     },
     {
      "file": "A1mini_TPU95A_plate1",
@@ -160,8 +160,8 @@
       "ring_distal_pad",
       "middle_distal_pad"
      ],
-     "grams": 76.55,
-     "time": "6h 48m 10s"
+     "grams": 76.57,
+     "time": "6h 48m 14s"
     }
    ],
    "unplaced": []
@@ -512,10 +512,10 @@
   },
   "spool_pull": {
    "why": "axis vertical, groove printed round",
-   "overhang_mm2": 184,
+   "overhang_mm2": 198,
    "size_mm": [
-    28.0,
-    27.9,
+    30.0,
+    29.9,
     8.0
    ]
   },
@@ -539,20 +539,20 @@
   },
   "chassis_finger_plate": {
    "why": "flat plate",
-   "overhang_mm2": 3207,
+   "overhang_mm2": 3184,
    "size_mm": [
     109.0,
     80.0,
-    10.3
+    13.7
    ]
   },
   "chassis_thumb_sled": {
    "why": "least overhang",
-   "overhang_mm2": 2910,
+   "overhang_mm2": 2877,
    "size_mm": [
     120.6,
     53.3,
-    61.5
+    61.1
    ]
   },
   "palm_rear_shell": {
